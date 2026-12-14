@@ -1,0 +1,210 @@
+/* HackHub - "Connect @gada.priyank": guides, command reference, common details and the coin-based solutions shop. */
+(function () {
+  'use strict';
+  const HH = window.HH;
+
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  const GUIDES = [
+    {
+      title: 'BIOS basics',
+      body: [
+        'The firmware runs before any operating system. At power-on, the POST screen shows the board serial number and the keys you can press.',
+        'DEL (or F2) opens BIOS Setup. F12 opens the boot menu, where you choose which disk or device to start.',
+        'Setup has five tabs: Main, Advanced, Security, Boot, Save & Exit. Changes to the boot order apply only after you save with F10.'
+      ]
+    },
+    {
+      title: 'Firmware attack overview',
+      body: [
+        'Common ways firmware gets compromised: guessing or reusing default passwords, tampering with firmware code, booting unsigned images, running on legacy firmware without Secure Boot, and tampering in the supply chain.',
+        'Each BIOS challenge in this game follows one of those methods.'
+      ]
+    },
+    {
+      title: 'Defending firmware (what the lab teaches)',
+      body: [
+        'Turn on Secure Boot so only signed code runs before the OS.',
+        'Set a strong, unique supervisor password. Do not keep the vendor default.',
+        'Install firmware updates only from the vendor.',
+        'Limit physical access to the machine, since resetting firmware settings usually needs hands on the hardware.'
+      ]
+    },
+    {
+      title: 'Dual boot: HackHub Linux and NovaWin 11',
+      body: [
+        'One machine can hold two systems on separate disks. The boot order decides which one starts by default.',
+        'Press F12 at POST to pick a system once, without changing the boot order.',
+        'Each system has its own accounts. Files on one disk are not visible from the other unless you mount that disk.'
+      ]
+    },
+    {
+      title: 'Linux basics for the lab',
+      body: [
+        'Paths use / as the root. ~ means your home folder. Hidden files start with a dot and need ls -a.',
+        'Decode text with base64 -d. Mount another disk with mount <device> <folder>. Copy with cp <source> <destination>.',
+        'Tab autocompletes commands and paths. Up and down arrows recall earlier commands.'
+      ]
+    },
+    {
+      title: 'NovaWin 11 and the Sticky Keys method',
+      body: [
+        'Sticky Keys is an accessibility feature. Pressing Shift five times on the lock screen starts its program, sethc.exe, which lives in the System32 folder.',
+        'If that program is replaced with something else, the lock screen runs the replacement with SYSTEM rights.',
+        'From a SYSTEM prompt you can change local account passwords with net user <account> <password>.',
+        'Defense: protect System32, watch for changes to system programs, and keep the machine physically secured.'
+      ]
+    }
+  ];
+
+  const DETAILS = [
+    'Flags look like FLAG{...}. Find one, then submit it with: submit FLAG{...}  (or in the Tasks window).',
+    'Points are your lifetime score. They never go down. Points unlock hacks: crack at 50, exploit at 100, clean at 150.',
+    'Coins are your spendable wallet. You earn one coin for each point from a solved task. Coins buy hints and solutions in the Solutions section.',
+    'Keys: DEL or F2 opens BIOS Setup. F12 opens the boot menu. F10 saves in Setup. Esc goes back.',
+    'Every hack starts with help: type help <command> in the Linux terminal for usage.',
+    'Coins are optional. You can solve every task without buying anything; purchases only save time.'
+  ];
+
+  const SECTIONS = ['Guides', 'Commands', 'Common details', 'Solutions'];
+
+  const ICON_SVG =
+    '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">' +
+    '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v17H6.5A2.5 2.5 0 0 0 4 22.5z"/>' +
+    '<path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v17h4.5A2.5 2.5 0 0 1 20 22.5z"/>' +
+    '</svg>';
+
+  HH.CONNECT_ICON = ICON_SVG;
+
+  HH.openConnect = function () {
+    if (HH.focusIfOpen('connect')) return;
+
+    const app = el('div', 'connect');
+    const head = el('div', 'connect-head');
+    head.append(el('span', 'connect-logo', ''), el('span', 'connect-title', 'Connect @gada.priyank'));
+    head.querySelector('.connect-logo').innerHTML = ICON_SVG;
+    const wallet = el('span', 'connect-wallet');
+    head.append(wallet);
+
+    const nav = el('div', 'connect-nav');
+    const main = el('div', 'connect-main');
+    app.append(head, el('div', 'connect-split'));
+    app.querySelector('.connect-split').append(nav, main);
+
+    let current = 'Guides';
+    const openGuides = new Set();
+
+    function renderNav() {
+      nav.innerHTML = '';
+      SECTIONS.forEach(name => {
+        const b = el('button', 'connect-nav-btn' + (name === current ? ' active' : ''), name);
+        b.addEventListener('click', () => { current = name; render(); });
+        nav.append(b);
+      });
+    }
+
+    function renderGuides() {
+      GUIDES.forEach((g, i) => {
+        const card = el('div', 'connect-card');
+        const title = el('div', 'connect-card-title', g.title);
+        title.addEventListener('click', () => {
+          if (openGuides.has(i)) openGuides.delete(i); else openGuides.add(i);
+          render();
+        });
+        card.append(title);
+        if (openGuides.has(i)) {
+          g.body.forEach(p => card.append(el('p', 'connect-p', p)));
+        }
+        main.append(card);
+      });
+    }
+
+    function renderCommands() {
+      main.append(el('p', 'connect-p', 'Linux terminal commands. Each hack command unlocks with points.'));
+      Object.keys(HH.COMMAND_HELP).forEach(cmd => {
+        const h = HH.COMMAND_HELP[cmd];
+        const card = el('div', 'connect-card');
+        card.append(el('div', 'connect-card-title', cmd));
+        card.append(el('div', 'connect-p', h.what));
+        card.append(el('code', 'connect-code', 'Usage: ' + h.usage));
+        main.append(card);
+      });
+      const win = el('div', 'connect-card');
+      win.append(el('div', 'connect-card-title', 'NovaWin 11 prompt'));
+      win.append(el('div', 'connect-p', 'help, whoami, cls, echo, dir, net user, exit. Reset an account password with: net user admin <new password>'));
+      main.append(win);
+    }
+
+    function renderDetails() {
+      DETAILS.forEach(d => main.append(el('p', 'connect-p', d)));
+    }
+
+    function renderSolutions() {
+      main.append(el('p', 'connect-p',
+        `Hint costs ${HH.HINT_COST} coins. Full solution costs ${HH.SOLUTION_COST} coins. Solving a task still needs its flag.`));
+      HH.LEVELS.forEach(level => {
+        main.append(el('div', 'connect-section', `Level ${level.id}: ${level.name}`));
+        HH.TASKS.filter(t => t.level === level.id).forEach(task => {
+          const bought = HH.state.bought[task.id] || {};
+          const card = el('div', 'connect-card');
+          const title = el('div', 'connect-card-title', (HH.isSolved(task.id) ? '[x] ' : '[ ] ') + task.title);
+          card.append(title);
+
+          const btns = el('div', 'connect-btns');
+          const hintBtn = el('button', 'btn', bought.hint ? 'Hint shown' : `Hint (${HH.HINT_COST} coins)`);
+          const solBtn = el('button', 'btn', bought.solution ? 'Solution shown' : `Solution (${HH.SOLUTION_COST} coins)`);
+          hintBtn.addEventListener('click', () => buy(task, 'hint'));
+          solBtn.addEventListener('click', () => buy(task, 'solution'));
+          btns.append(hintBtn, solBtn);
+          card.append(btns);
+
+          if (bought.hint) card.append(el('div', 'connect-p', 'Hint: ' + task.hint));
+          if (bought.solution) card.append(el('div', 'connect-p', 'Solution: ' + task.solution));
+          main.append(card);
+        });
+      });
+    }
+
+    function buy(task, kind) {
+      const r = HH.buy(task.id, kind);
+      if (!r.ok && r.reason === 'coins') {
+        HH.notify({
+          app: 'Connect @gada.priyank',
+          title: 'Not enough coins',
+          body: `This costs ${r.cost} coins. You have ${HH.state.coins}. Solve tasks to earn coins.`
+        });
+      } else if (r.ok && !r.already) {
+        HH.notify({
+          app: 'Connect @gada.priyank',
+          title: kind === 'hint' ? 'Hint unlocked' : 'Solution unlocked',
+          body: `${task.title}: -${r.cost} coins. Coins left: ${HH.state.coins}.`
+        });
+      }
+      render();
+    }
+
+    function render() {
+      wallet.textContent = `Coins: ${HH.state.coins}   Points: ${HH.state.points}`;
+      renderNav();
+      main.innerHTML = '';
+      if (current === 'Guides') renderGuides();
+      else if (current === 'Commands') renderCommands();
+      else if (current === 'Common details') renderDetails();
+      else renderSolutions();
+    }
+
+    const onState = () => render();
+    document.addEventListener('hh:state', onState);
+    render();
+    HH.makeWindow('connect', 'Connect @gada.priyank', app, {
+      w: 760,
+      h: 500,
+      onClose: () => document.removeEventListener('hh:state', onState)
+    });
+  };
+})();

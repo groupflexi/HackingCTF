@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HackHub</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Text screens: POST, boot menu, kernel log, Linux login, USB recovery -->
+  <div id="boot" class="screen">
+    <pre id="boot-text"></pre>
+    <div id="boot-input-row" hidden>
+      <span id="boot-prompt"></span>
+      <input id="boot-input" autocomplete="off" spellcheck="false">
+    </div>
+  </div>
+
+  <!-- BIOS Setup utility -->
+  <pre id="bios" class="screen" hidden></pre>
+
+  <!-- NovaWin 11: splash, lock screen, desktop -->
+  <div id="winos" class="screen" hidden></div>
+
+  <!-- HackHub Linux desktop -->
+  <div id="desktop" class="screen" hidden>
+    <div id="icons"></div>
+    <div id="windows"></div>
+
+    <div id="start-menu" hidden></div>
+
+    <div id="taskbar">
+      <button id="start-btn" title="Applications">&#9672;</button>
+      <div id="task-buttons"></div>
+      <div id="tray">
+        <span id="points-tray"></span>
+        <span id="clock"></span>
+        <button id="logout-btn">Log out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification centre (top right) -->
+  <div id="notifications"></div>
+
+  <script src="js/state.js"></script>
+  <script src="js/filesystem.js"></script>
+  <script src="js/terminal.js"></script>
+  <script src="js/notify.js"></script>
+  <script src="js/bios.js"></script>
+  <script src="js/windows.js"></script>
+  <script src="js/connect.js"></script>
+  <script src="js/desktop.js"></script>
+  <script src="js/boot.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
