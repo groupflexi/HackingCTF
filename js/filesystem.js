@@ -1,4 +1,4 @@
-/* HackHub - virtual Linux filesystem the player explores in the terminal. */
+/* gada.priyank - virtual Linux filesystem the player explores in the terminal. */
 (function () {
   'use strict';
   const HH = window.HH;
@@ -8,7 +8,7 @@
   const dir = (children = {}) => ({ type: 'dir', children });
   const file = (content, extra = {}) => Object.assign({ type: 'file', content }, extra);
 
-  const WELCOME = `Welcome to HackHub Lab, gada.priyank.
+  const WELCOME = `Welcome to the gada.priyank lab, gada.priyank.
 
 This workstation is your practice box. The lab network stays off-limits
 until you have proven your skills here.
@@ -25,21 +25,36 @@ Your first flag: FLAG{welcome_gada}
 - rotate the admin password (still the old one, I know)
 - lab target is 10.0.0.42, do NOT touch the production box
 - the scanner token lives in .config/.secret, keep it private
+- lab mail (Gomale): gada.priyank@gomale.lab / Lab#Mail2026
 `;
 
   const SECRET_CONFIG = 'scanner_token=FLAG{base64_is_not_encryption}\nowner=gada.priyank\n';
 
+  const WORDLIST = 'password\n12345678\nletmein2026\nLab-Summer26!\nqwertyuiop\n';
+
+  // Arch mirror. The ISO is a small placeholder image; its checksum is real SHA-256.
+  HH.ISO_URL = 'https://mirror.arch-lab.example/iso/archlinux-x86_64.iso';
+  HH.SUMS_URL = 'https://mirror.arch-lab.example/iso/sha256sums.txt';
+  HH.ISO_CONTENT = 'ARCH-ISO-IMAGE\n';
+  HH.ISO_SHA256 = '233d6f9aa858889d97c61360df90ae29fb58845a032bab2e0386bfaa0d7097c4';
+  HH.SUMS_CONTENT = `${HH.ISO_SHA256}  archlinux-x86_64.iso\n`;
+
   HH.ROOT = dir({
     etc: dir({
-      hostname: file('hackhub-lab\n'),
-      shadow: file('admin:$6$hackhub$cLwVq2mXoa9RrWxHn1uBd7sFpE0KtYZyJ3aG8dQeN4f:19700:0:99999:7:::\n', { restricted: true })
+      hostname: file('gada-lab\n'),
+      shadow: file('admin:$6$lab$cLwVq2mXoa9RrWxHn1uBd7sFpE0KtYZyJ3aG8dQeN4f:19700:0:99999:7:::\n', { restricted: true })
     }),
     var: dir({
       log: dir({
         'auth.log': file(
-          'Dec 14 08:02:11 hackhub-lab sshd[812]: Server listening on 0.0.0.0 port 22.\n' +
-          'Dec 14 08:44:27 hackhub-lab sudo: gada.priyank : command not allowed\n'
+          'Dec 14 08:02:11 gada-lab sshd[812]: Server listening on 0.0.0.0 port 22.\n' +
+          'Dec 14 08:44:27 gada-lab sudo: gada.priyank : command not allowed\n'
         )
+      })
+    }),
+    usr: dir({
+      share: dir({
+        wordlists: dir({ 'lab-small.txt': file(WORDLIST) })
       })
     }),
     tmp: dir(),
@@ -47,7 +62,9 @@ Your first flag: FLAG{welcome_gada}
     home: dir({
       'gada.priyank': dir({
         Documents: dir({ 'welcome.txt': file(WELCOME) }),
-        Downloads: dir(),
+        Downloads: dir({
+          'invoice_2026.pdf.exe': file('Lab sample for the TotalVirus exercise. Harmless placeholder.\n')
+        }),
         'notes.txt': file(NOTES),
         '.bash_history': file('ls\ncd Documents\ncat welcome.txt\nls -a\n'),
         '.config': dir({
@@ -113,6 +130,15 @@ Your first flag: FLAG{welcome_gada}
       if (!node) return null;
     }
     return node;
+  };
+
+  // Creates or replaces a file at an absolute path whose parent folder exists.
+  HH.writeFile = function (abs, content) {
+    const i = abs.lastIndexOf('/');
+    const parent = HH.getNode(abs.slice(0, i) || '/');
+    if (!parent || parent.type !== 'dir') return false;
+    parent.children[abs.slice(i + 1)] = file(content);
+    return true;
   };
 
   HH.displayPath = function (abs) {

@@ -1,4 +1,4 @@
-/* HackHub - "Connect @gada.priyank": guides, command reference, common details and the coin-based solutions shop. */
+/* gada.priyank - "Connect @gada.priyank": guides, command reference, common details and the coin-based solutions shop. */
 (function () {
   'use strict';
   const HH = window.HH;
@@ -36,7 +36,7 @@
       ]
     },
     {
-      title: 'Dual boot: HackHub Linux and NovaWin 11',
+      title: 'Dual boot: gada.priyank Linux and NovaWin 11',
       body: [
         'One machine can hold two systems on separate disks. The boot order decides which one starts by default.',
         'Press F12 at POST to pick a system once, without changing the boot order.',
@@ -58,6 +58,55 @@
         'If that program is replaced with something else, the lock screen runs the replacement with SYSTEM rights.',
         'From a SYSTEM prompt you can change local account passwords with net user <account> <password>.',
         'Defense: protect System32, watch for changes to system programs, and keep the machine physically secured.'
+      ]
+    },
+    {
+      title: 'Browsing with GChromo',
+      body: [
+        'GChromo is the browser on the Linux desktop. Type an address in the bar, or open a site from a bookmark or a tile on the start page.',
+        'Tabs keep several sites open. The + button opens a new tab and the × on a tab closes it.',
+        'In the Linux terminal, browser <address> opens GChromo at a site, for example browser chodan.website.',
+        'Files you download from a site are saved to ~/Downloads. Check them in Files or with ls ~/Downloads.'
+      ]
+    },
+    {
+      title: 'Internet scanners (Chodan)',
+      body: [
+        'Scanners like Chodan index internet-facing hosts. Each record has an IP address, the open ports, the organisation that owns the address, the hostname, and the server banner (User-Agent).',
+        'Search for a service name such as apache, then read the table. Ports tell you what is listening. Banners often show the software and its version.',
+        'Defense: close unused ports and do not publish version banners.'
+      ]
+    },
+    {
+      title: 'URL, file and IP scanning (TotalVirus)',
+      body: [
+        'Scanners check a URL, a file or an IP address against engine verdicts and reputation data.',
+        'A double extension such as name.pdf.exe hides an executable behind a document name. Always check the full file name.',
+        'Defense: scan downloads before opening them, and block known bad addresses at the firewall.'
+      ]
+    },
+    {
+      title: 'CVE databases (Vul-DB)',
+      body: [
+        'A CVE id, such as CVE-2026-1137, names one public vulnerability. Vul-DB stores three parts for each one: a summary, CVSS metrics, and the advisory with its references.',
+        'CVSS gives a base score from 0 to 10 and a vector string. The vector says how the flaw is reached (network or local), whether a user must act, and what it affects.',
+        'Always read the advisory for the fixed version and the workaround.'
+      ]
+    },
+    {
+      title: 'Reading manual pages (man)',
+      body: [
+        'man <command> opens the manual page for a command. Sections include NAME, SYNOPSIS, DESCRIPTION, OPTIONS and SEE ALSO.',
+        'man -k <word> searches the manual index for pages that mention a word, for example man -k network.',
+        'Follow SEE ALSO to find the next related command.'
+      ]
+    },
+    {
+      title: 'Mithub and proof-of-concept code',
+      body: [
+        'Code hosting sites keep proof-of-concept (PoC) code for a CVE: a README that explains the flaw, and a script such as exploit.py.',
+        'Search by CVE id, open the repository, and read the README and LICENSE before you look at the code.',
+        'Lab rule: the PoC files in this game are stubs that only print what they would test. Real exploits are only for systems you own or have permission to test.'
       ]
     }
   ];

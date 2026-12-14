@@ -1,4 +1,4 @@
-/* HackHub - shared game state: levels, tasks, hacks, points, coins, saving.
+/* gada.priyank - shared game state: levels, tasks, hacks, points, coins, saving.
  *
  * Points  = lifetime score. Never goes down. Unlocks hacks (commands).
  * Coins   = spendable wallet. Earned at the same rate as points. Spent in
@@ -8,16 +8,17 @@
   'use strict';
   const HH = (window.HH = window.HH || {});
 
+  HH.GAME_NAME = 'gada.priyank';
   HH.SAVE_KEY = 'hackhub.save.v2';
   HH.LOGIN = { username: 'gada.priyank', password: 'access' };
   HH.TARGET = '10.0.0.42';
 
-  // Machine identity. Product names are game-original on purpose.
   HH.OS = {
-    linux: { name: 'HackHub Linux', short: 'HackHub Linux 2026.12 LTS' },
-    windows: { name: 'NovaWin 11' }
+    linux: { name: 'gada.priyank Linux', short: 'gada.priyank Linux 2026.12 LTS' },
+    windows: { name: 'NovaWin 11' },
+    arch: { name: 'Arch Linux', short: 'Arch Linux 6.13 (installed)' }
   };
-  HH.BIOS_VENDOR = 'HackHub BIOS v4.12.0';
+  HH.BIOS_VENDOR = 'gada.priyank BIOS v4.12.0';
   HH.BIOS_SERIAL = 'HHB-26-7Q4K1X';
   HH.SUPERVISOR_PASSWORD = HH.BIOS_SERIAL.slice(-6); // vendor default: last 6 characters of the serial
   HH.DEFAULT_WIN_PASSWORD = 'Summer!2026-lab';
@@ -27,12 +28,21 @@
 
   HH.LEVELS = [
     { id: 1, name: 'BIOS hacking', os: 'bios' },
-    { id: 2, name: 'HackHub Linux lab', os: 'linux' },
-    { id: 3, name: 'Cracking the NovaWin 11 password', os: 'windows' }
+    { id: 2, name: 'gada.priyank Linux lab', os: 'linux' },
+    { id: 3, name: 'Cracking the NovaWin 11 password', os: 'windows' },
+    { id: 4, name: 'Chodan browser security', os: 'linux' },
+    { id: 5, name: 'Total virus scan', os: 'linux' },
+    { id: 6, name: 'Vulnerability database', os: 'linux' },
+    { id: 7, name: 'Linux man pages', os: 'linux' },
+    { id: 8, name: 'Mithub CVE searches', os: 'linux' },
+    { id: 9, name: 'Install Arch Linux', os: 'arch' },
+    { id: 10, name: 'Wi-Fi password cracking', os: 'linux' },
+    { id: 11, name: 'Phone, browser and accounts', os: 'linux' }
   ];
 
   // Each task awards fixed points (and the same number of coins) when solved.
   HH.TASKS = [
+    // Level 1 - BIOS
     {
       id: 'bios_setup', level: 1, os: 'bios', points: 10,
       title: 'Unlock the BIOS setup',
@@ -57,6 +67,7 @@
       solution: 'Disable Secure Boot first (previous task). In the Boot tab select USB0 and press + until it is first. Press F10 and confirm. The recovery image loads and shows the flag.',
       flag: 'FLAG{boot_hijacked}'
     },
+    // Level 2 - Linux lab
     {
       id: 'welcome', level: 2, os: 'linux', points: 10,
       title: 'Read the welcome note',
@@ -105,6 +116,7 @@
       solution: 'Run: clean. It prints the flag after the logs are wiped.',
       flag: 'FLAG{logs_wiped}'
     },
+    // Level 3 - NovaWin 11
     {
       id: 'sethc_plant', level: 3, os: 'linux', points: 20,
       title: 'Plant the Sticky Keys hook',
@@ -128,6 +140,262 @@
       hint: 'In the SYSTEM prompt, run: net user admin <new password>. Then sign in as admin.',
       solution: 'In the SYSTEM prompt run: net user admin NewPass123 (pick your own). Close the prompt, then sign in as admin with that password. The welcome screen shows the flag.',
       flag: 'FLAG{admin_pwned}'
+    },
+    // Level 4 - Chodan browser security (GChromo: chodan.website)
+    {
+      id: 'chodan_apache_scan', level: 4, os: 'linux', points: 25,
+      title: 'Search Chodan for Apache servers',
+      desc: 'Open Chodan (chodan.website) in GChromo and search for "apache". The results appear as a table.',
+      hint: 'Open GChromo, go to chodan.website, type apache in the search bar and press Enter. The results header shows a flag.',
+      solution: 'In GChromo go to chodan.website, type apache in the search bar and press Enter. The line "Search complete" shows FLAG{chodan_apache_scan}.',
+      flag: 'FLAG{chodan_apache_scan}'
+    },
+    {
+      id: 'chodan_port_scan', level: 4, os: 'linux', points: 25,
+      title: 'Review the open ports in the results',
+      desc: 'Read the port numbers in the Chodan results. A summary line lists every port the search found.',
+      hint: 'Look at the "Ports seen" line under the results header.',
+      solution: 'After searching apache, read the "Ports seen" line under the results header. It ends with FLAG{chodan_port_scan}.',
+      flag: 'FLAG{chodan_port_scan}'
+    },
+    {
+      id: 'chodan_host_capture', level: 4, os: 'linux', points: 25,
+      title: 'Capture a host record from Chodan',
+      desc: 'Open a host from the results and read its hostname, organisation and User-Agent. One host has a captured record with a flag.',
+      hint: 'Click a row in the results. Look for the host whose hostname is lab-capture.example.',
+      solution: 'Click the row for 203.0.113.45 (lab-capture.example). Its captured record ends with FLAG{chodan_host_capture}.',
+      flag: 'FLAG{chodan_host_capture}'
+    },
+    // Level 5 - Total virus scan (GChromo: totalvirus.website)
+    {
+      id: 'totalvirus_url_scan', level: 5, os: 'linux', points: 25,
+      title: 'Scan a URL with TotalVirus',
+      desc: 'Open totalvirus.website and submit a web address to the URL scanner. The report contains a flag.',
+      hint: 'On the URL tab type an address such as http://lab-login.example/ and press Scan.',
+      solution: 'Open totalvirus.website, keep the URL tab, type http://lab-login.example/ and press Scan. The report shows FLAG{totalvirus_url_scan}.',
+      flag: 'FLAG{totalvirus_url_scan}'
+    },
+    {
+      id: 'totalvirus_file_upload', level: 5, os: 'linux', points: 25,
+      title: 'Upload a file for scanning',
+      desc: 'Upload a file from your Downloads or Documents folder. Read the verdict. One sample is not what its name says.',
+      hint: 'On the File tab, look at the files in ~/Downloads. Check the full file name.',
+      solution: 'Open the File tab and click invoice_2026.pdf.exe in the list. It is an executable with a double extension. The report shows FLAG{totalvirus_file_upload}.',
+      flag: 'FLAG{totalvirus_file_upload}'
+    },
+    {
+      id: 'totalvirus_ip_scan', level: 5, os: 'linux', points: 25,
+      title: 'Look up an IP address',
+      desc: 'Search an IP address on the IP tab. The report for the host you found in Chodan contains a flag.',
+      hint: 'On the IP tab, search 203.0.113.45 (the host from the Chodan results).',
+      solution: 'Open the IP tab, type 203.0.113.45 and press Search. The report shows FLAG{totalvirus_ip_scan}.',
+      flag: 'FLAG{totalvirus_ip_scan}'
+    },
+    // Level 6 - Vulnerability database (GChromo: vul-db.website)
+    {
+      id: 'vuldb_cve_lookup', level: 6, os: 'linux', points: 25,
+      title: 'Look up a CVE on Vul-DB',
+      desc: 'Learn what a CVE is. Search vul-db.website for CVE-2026-1137 and open the entry. The Summary tab has a flag.',
+      hint: 'Search the CVE id on vul-db.website, open the entry and read the Summary tab.',
+      solution: 'Open vul-db.website, search CVE-2026-1137 and open it. The Summary tab shows FLAG{vuldb_cve_lookup}.',
+      flag: 'FLAG{vuldb_cve_lookup}'
+    },
+    {
+      id: 'vuldb_cvss_read', level: 6, os: 'linux', points: 25,
+      title: 'Read the CVSS metrics',
+      desc: 'Open the CVSS metrics tab of the same entry. Read the base score and the vector string.',
+      hint: 'On the CVE-2026-1137 page, click the CVSS metrics tab.',
+      solution: 'On the CVE-2026-1137 page, click CVSS metrics. The flag is at the bottom of the metrics.',
+      flag: 'FLAG{vuldb_cvss_read}'
+    },
+    {
+      id: 'vuldb_advisory_read', level: 6, os: 'linux', points: 25,
+      title: 'Read the advisory and references',
+      desc: 'Open the Advisory & references tab. It says which version fixes the flaw and lists the sources.',
+      hint: 'On the CVE-2026-1137 page, click Advisory & references.',
+      solution: 'Click Advisory & references on CVE-2026-1137. The flag is at the end of the references.',
+      flag: 'FLAG{vuldb_advisory_read}'
+    },
+    // Level 7 - Linux man pages
+    {
+      id: 'man_nc_read', level: 7, os: 'linux', points: 25,
+      title: 'Read the manual page for nc',
+      desc: 'Use man to read the manual page for nc (netcat). Learn what the -z option does.',
+      hint: 'Run: man nc',
+      solution: 'Run: man nc. The DESCRIPTION section contains FLAG{man_nc_read}.',
+      flag: 'FLAG{man_nc_read}'
+    },
+    {
+      id: 'man_related_found', level: 7, os: 'linux', points: 25,
+      title: 'Find related commands with man -k',
+      desc: 'Search the manual index for network tools, then read one of the related pages.',
+      hint: 'Run: man -k network, then man ss.',
+      solution: 'Run: man -k network. Then run: man ss. The DESCRIPTION of ss contains FLAG{man_related_found}.',
+      flag: 'FLAG{man_related_found}'
+    },
+    {
+      id: 'man_ls_cd_read', level: 7, os: 'linux', points: 25,
+      title: 'Learn ls and cd from their manual pages',
+      desc: 'Read the manual pages for ls and cd. Learn the -a option and what cd does with no argument.',
+      hint: 'Run: man ls, then man cd.',
+      solution: 'Run: man ls. Its DESCRIPTION contains FLAG{man_ls_cd_read}. Run man cd to learn how cd works.',
+      flag: 'FLAG{man_ls_cd_read}'
+    },
+    // Level 8 - Mithub CVE searches (GChromo: mithub.website)
+    {
+      id: 'mithub_cve_search', level: 8, os: 'linux', points: 25,
+      title: 'Search Mithub for a CVE',
+      desc: 'Open mithub.website and search for CVE-2026-1137. Repositories with proof-of-concept code are listed.',
+      hint: 'Search the CVE id on mithub.website and press Enter. The results header shows a flag.',
+      solution: 'Open mithub.website, search CVE-2026-1137 and press Enter. The results header shows FLAG{mithub_cve_search}.',
+      flag: 'FLAG{mithub_cve_search}'
+    },
+    {
+      id: 'mithub_poc_found', level: 8, os: 'linux', points: 25,
+      title: 'Read the proof-of-concept README',
+      desc: 'Open the lab-team repository and read its README. Understand what the proof-of-concept file does.',
+      hint: 'Click the repository in the results, then open README.md.',
+      solution: 'Open lab-team/cve-2026-1137-poc and read README.md. Its last line contains FLAG{mithub_poc_found}.',
+      flag: 'FLAG{mithub_poc_found}'
+    },
+    {
+      id: 'mithub_exploit_downloaded', level: 8, os: 'linux', points: 25,
+      title: 'Download exploit.py from Mithub',
+      desc: 'Open exploit.py in the repository and download it into your Downloads folder.',
+      hint: 'In the repository, open exploit.py and click Download. Check ~/Downloads in Files.',
+      solution: 'Open exploit.py and click Download exploit.py. The browser saves it to ~/Downloads and shows FLAG{mithub_exploit_downloaded}.',
+      flag: 'FLAG{mithub_exploit_downloaded}'
+    },
+    // Level 9 - Install Arch Linux
+    {
+      id: 'arch_iso', level: 9, os: 'linux', points: 10,
+      title: 'Download and verify the Arch ISO',
+      desc: 'Download the Arch Linux installer image and its checksum file from the mirror. Check the image against the published checksum.',
+      hint: 'wget the ISO and sha256sums.txt from https://mirror.arch-lab.example/iso/, then sha256sum -c sha256sums.txt.',
+      solution: 'Run: wget https://mirror.arch-lab.example/iso/archlinux-x86_64.iso, then wget https://mirror.arch-lab.example/iso/sha256sums.txt, then sha256sum -c sha256sums.txt. The check prints OK and the flag.',
+      flag: 'FLAG{iso_verified}'
+    },
+    {
+      id: 'arch_usb', level: 9, os: 'linux', points: 10,
+      title: 'Write the ISO to the blank USB stick',
+      desc: 'Make the blank 16 GB stick bootable by writing the verified ISO to it.',
+      hint: 'Find the blank stick with lsblk (BLANK-STICK). Then dd if=<iso> of=/dev/sdc bs=4M.',
+      solution: 'Run: lsblk to find the BLANK-STICK (sdc). Then run: dd if=~/Downloads/archlinux-x86_64.iso of=/dev/sdc bs=4M. The flag prints when the write finishes.',
+      flag: 'FLAG{usb_written}'
+    },
+    {
+      id: 'arch_live', level: 9, os: 'arch', points: 10,
+      title: 'Boot the USB into the Arch live system',
+      desc: 'Restart the machine and boot the Arch USB stick instead of the installed systems.',
+      hint: 'Reboot, press F12 and choose USB1: ARCH-LIVE. Log in as root.',
+      solution: 'Restart the machine, press F12 at POST and choose USB1: ARCH-LIVE. At the login prompt type root and press Enter. The live shell shows the flag.',
+      flag: 'FLAG{live_booted}'
+    },
+    {
+      id: 'arch_disk', level: 9, os: 'arch', points: 15,
+      title: 'Partition, format and mount the target disk',
+      desc: 'The target disk is the empty 64 GB drive. Give it a partition table, a filesystem, and mount it.',
+      hint: 'Target is /dev/sdd. parted /dev/sdd mklabel gpt, then parted /dev/sdd mkpart root ext4 1MiB 100%, mkfs.ext4 /dev/sdd1, mount /dev/sdd1 /mnt.',
+      solution: 'Run: parted /dev/sdd mklabel gpt. Then parted /dev/sdd mkpart root ext4 1MiB 100%. Then mkfs.ext4 /dev/sdd1 and mount /dev/sdd1 /mnt. The flag prints when the mount works.',
+      flag: 'FLAG{disk_ready}'
+    },
+    {
+      id: 'arch_base', level: 9, os: 'arch', points: 20,
+      title: 'Install the base system and bootloader',
+      desc: 'Install Arch onto the mounted disk, create your user, and install the bootloader.',
+      hint: 'pacstrap /mnt base linux linux-firmware, genfstab -U /mnt >> /mnt/etc/fstab, arch-chroot /mnt, then useradd -m gada, passwd gada <password>, bootctl install.',
+      solution: 'Run: pacstrap /mnt base linux linux-firmware. Run: genfstab -U /mnt >> /mnt/etc/fstab. Run: arch-chroot /mnt. Inside, run: useradd -m gada, passwd gada <your password>, bootctl install. The flag prints after bootctl.',
+      flag: 'FLAG{arch_installed}'
+    },
+    {
+      id: 'arch_boot', level: 9, os: 'arch', points: 15,
+      title: 'Boot the installed Arch and log in',
+      desc: 'Remove the stick, boot from the disk you installed to, and sign in as your user.',
+      hint: 'Reboot, press F12 and choose Arch Linux (SATA2). Log in as gada with the password you set.',
+      solution: 'Run: reboot, press F12 and choose Arch Linux (SATA2). At the login prompt type gada and your password. The welcome banner shows the flag.',
+      flag: 'FLAG{arch_booted}'
+    },
+    // Level 10 - Wi-Fi
+    {
+      id: 'wifi_monitor', level: 10, os: 'linux', points: 10,
+      title: 'Switch the Wi-Fi card to monitor mode',
+      desc: 'To see nearby networks you need the wireless card in monitor mode.',
+      hint: 'Check the card with iwconfig, then airmon-ng start wlan0.',
+      solution: 'Run: iwconfig to see wlan0. Then run: airmon-ng start wlan0. The card becomes wlan0mon and the flag prints.',
+      flag: 'FLAG{monitor_on}'
+    },
+    {
+      id: 'wifi_scan', level: 10, os: 'linux', points: 10,
+      title: 'Find the lab access point',
+      desc: 'Scan nearby networks and find the lab Wi-Fi: its name, BSSID and channel.',
+      hint: 'airodump-ng wlan0mon lists access points. Look for LabNet-5G.',
+      solution: 'Run: airodump-ng wlan0mon. LabNet-5G is on channel 6 with BSSID D8:3A:5C:7E:22:0B. Its comment field shows the flag.',
+      flag: 'FLAG{ssid_found}'
+    },
+    {
+      id: 'wifi_capture', level: 10, os: 'linux', points: 20,
+      title: 'Capture the WPA2 handshake or PMKID',
+      desc: 'Capture the four-way handshake (or a PMKID) so the key can be tested offline.',
+      hint: 'Either: aireplay-ng -0 5 -a <BSSID> wlan0mon while airodump-ng -c 6 --bssid <BSSID> -w capture wlan0mon records. Or: hcxdumptool -i wlan0mon -o pmkid.pcap.',
+      solution: 'Run: aireplay-ng -0 5 -a D8:3A:5C:7E:22:0B wlan0mon to kick a client. Then run: airodump-ng -c 6 --bssid D8:3A:5C:7E:22:0B -w capture wlan0mon. When the handshake arrives, the flag prints. The PMKID route is hcxdumptool -i wlan0mon -o pmkid.pcap.',
+      flag: 'FLAG{handshake_captured}'
+    },
+    {
+      id: 'wifi_crack', level: 10, os: 'linux', points: 25,
+      title: 'Crack the Wi-Fi password',
+      desc: 'Test wordlist entries against your capture until the key is found.',
+      hint: 'aircrack-ng -w /usr/share/wordlists/lab-small.txt capture-01.cap. For a PMKID: hcxpcaptool -z pmkid.hash pmkid.pcap, then hashcat -m 16800 pmkid.hash lab-small.txt.',
+      solution: 'Run: aircrack-ng -w /usr/share/wordlists/lab-small.txt capture-01.cap. The key Lab-Summer26! is found and the flag prints.',
+      flag: 'FLAG{wifi_key_cracked}'
+    },
+    // Level 11 - Phone, browser and accounts
+    {
+      id: 'phone_scan', level: 11, os: 'linux', points: 10,
+      title: 'Scan the guest router QR code with the phone',
+      desc: 'Open the Mango Phone and use its scanner on the GuestNet router sticker.',
+      hint: 'Open Mango Phone, tap Scan and point it at the GuestNet code.',
+      solution: 'Open Mango Phone, tap Scan, then tap the GuestNet code. The result sheet shows the network and the flag.',
+      flag: 'FLAG{qr_scanned}'
+    },
+    {
+      id: 'web_search', level: 11, os: 'linux', points: 5,
+      title: 'Find HackDb with Gugle',
+      desc: 'Search for the exploit database in the browser and open the verified result.',
+      hint: 'Open GChromo, go to gugle.lab, search for HackDb and open the first result.',
+      solution: 'Open GChromo, type gugle.lab, search for HackDb and click the first result. The verified snippet shows the flag.',
+      flag: 'FLAG{search_done}'
+    },
+    {
+      id: 'web_hackdb', level: 11, os: 'linux', points: 15,
+      title: 'Find an exploit for OpenSSH 9.6 on HackDb',
+      desc: 'The lab host runs OpenSSH 9.6. Find an exploit entry for that version on HackDb.',
+      hint: 'On hackdb.lab, search for OpenSSH 9.6 and open the entry.',
+      solution: 'Open hackdb.lab, search for OpenSSH 9.6 and open the first entry. The flag is in its details.',
+      flag: 'FLAG{exploit_found}'
+    },
+    {
+      id: 'web_metube', level: 11, os: 'linux', points: 5,
+      title: 'Watch the lab intro on MeTube',
+      desc: 'The lab intro video description contains a flag for you.',
+      hint: 'Open metube.lab, pick the lab intro video and read its description.',
+      solution: 'Open metube.lab, click the lab intro video and read the description. The flag is at the bottom.',
+      flag: 'FLAG{metube_found}'
+    },
+    {
+      id: 'web_gomale', level: 11, os: 'linux', points: 20,
+      title: 'Log in to Gomale with the phone code',
+      desc: 'Your lab mail account on Gomale asks for a code sent to your phone.',
+      hint: 'Credentials are in notes.txt in your home folder. Read the code in Mango Messages and enter it. The inbox has the flag and a Tweet password reset.',
+      solution: 'Open ~/notes.txt for the Gomale login. On gomale.lab sign in, then open Mango Messages on the phone and copy the 6-digit code. Enter it. The inbox shows the flag and the new Tweet password.',
+      flag: 'FLAG{otp_accepted}'
+    },
+    {
+      id: 'web_tweet', level: 11, os: 'linux', points: 20,
+      title: 'Log in to Tweet with the authenticator code',
+      desc: 'The admin Tweet account uses two-factor login. The password came from the Gomale inbox.',
+      hint: 'Username admin_lab, the password from the Gomale inbox, and the code from Mango Authenticator.',
+      solution: 'On tweet.lab sign in as admin_lab with the password from the Gomale inbox. Open Mango Phone, Authenticator, and enter the 6-digit Tweet code. The feed shows the flag.',
+      flag: 'FLAG{totp_accepted}'
     }
   ];
 
@@ -147,15 +415,32 @@
     base64: { what: 'Encodes or decodes a file.', usage: 'base64 [-d] <file>' },
     mount: { what: 'Attaches a disk to a folder so you can read its files.', usage: 'mount /dev/sda2 /mnt/win' },
     cp: { what: 'Copies a file. Overwrites the destination.', usage: 'cp <source> <destination>' },
+    lsblk: { what: 'Lists disks and partitions with their labels.', usage: 'lsblk' },
+    wget: { what: 'Downloads a file from a URL into the current folder.', usage: 'wget <url>' },
+    sha256sum: { what: 'Prints a SHA-256 checksum, or checks files against a checksum list.', usage: 'sha256sum <file>  |  sha256sum -c <list>' },
+    dd: { what: 'Copies raw data from one file or device to another. Writing to a disk erases it.', usage: 'dd if=<file> of=<device> bs=4M' },
+    iwconfig: { what: 'Shows the wireless interfaces and their mode.', usage: 'iwconfig' },
+    'airmon-ng': { what: 'Switches a wireless card into monitor mode.', usage: 'airmon-ng start wlan0' },
+    'airodump-ng': { what: 'Lists nearby access points, or captures traffic on one channel.', usage: 'airodump-ng wlan0mon  |  airodump-ng -c 6 --bssid <BSSID> -w capture wlan0mon' },
+    'aireplay-ng': { what: 'Sends deauthentication frames to kick a client off, which forces a new handshake.', usage: 'aireplay-ng -0 5 -a <BSSID> wlan0mon' },
+    'aircrack-ng': { what: 'Tests wordlist entries against a captured handshake.', usage: 'aircrack-ng -w <wordlist> <capture.cap>' },
+    hcxdumptool: { what: 'Captures PMKIDs from nearby access points.', usage: 'hcxdumptool -i wlan0mon -o pmkid.pcap' },
+    hcxpcaptool: { what: 'Extracts PMKID hashes from a capture file.', usage: 'hcxpcaptool -z pmkid.hash pmkid.pcap' },
+    hashcat: { what: 'Cracks hashes with a wordlist. Mode 16800 is WPA PMKID.', usage: 'hashcat -m 16800 <hashes> <wordlist>' },
     scan: { what: 'Scans the lab subnet for hosts.', usage: 'scan' },
     crack: { what: 'Cracks the admin hash from the target.', usage: 'crack' },
     exploit: { what: 'Runs an exploit against a scanned host.', usage: 'exploit <ip>' },
     clean: { what: 'Removes logs left by an exploit.', usage: 'clean' },
     submit: { what: 'Submits a flag you found. Correct flags give points.', usage: 'submit FLAG{...}' },
-    hint: { what: 'Shows the hint for the next task.', usage: 'hint [task number]' }
+    hint: { what: 'Shows the hint for the next task.', usage: 'hint [task number]' },
+    man: { what: 'Reads a manual page. man -k <word> searches the manual index for pages that mention a word.', usage: 'man <command>  |  man -k <word>' },
+    browser: { what: 'Opens GChromo at a website address.', usage: 'browser <address>   e.g. browser chodan.website' }
   };
 
   HH.TOTAL_POINTS = HH.TASKS.reduce((sum, t) => sum + t.points, 0);
+
+  // Devices that can appear in the boot order. 'usbarch' and 'arch' are only bootable after install / write.
+  HH.DEFAULT_ORDER = ['linux', 'windows', 'usb', 'usbarch', 'arch'];
 
   function freshState() {
     return {
@@ -168,11 +453,29 @@
       bios: {
         unlocked: false,
         secureBootOff: false,
-        bootOrder: ['linux', 'windows', 'usb']
+        bootOrder: HH.DEFAULT_ORDER.slice()
       },
       winMounted: false,
       sethcReplaced: false,
-      winPassword: HH.DEFAULT_WIN_PASSWORD
+      winPassword: HH.DEFAULT_WIN_PASSWORD,
+      // Arch install
+      archIsoDownloaded: false,
+      archIsoVerified: false,
+      archUsbWritten: false,
+      archLabel: false,
+      archPart: false,
+      archFormatted: false,
+      archMounted: false,
+      archBase: false,
+      archFstab: false,
+      archUser: null,
+      archPass: null,
+      archInstalled: false,
+      // Wi-Fi
+      wifiMonitor: false,
+      wifiDeauthed: false,
+      wifiHandshake: false,
+      wifiPmkid: false
     };
   }
 
@@ -184,6 +487,8 @@
         const base = freshState();
         const merged = Object.assign(base, saved);
         merged.bios = Object.assign(base.bios, saved.bios || {});
+        // Make sure saves from older versions know about every boot device.
+        HH.DEFAULT_ORDER.forEach(d => { if (!merged.bios.bootOrder.includes(d)) merged.bios.bootOrder.push(d); });
         return merged;
       }
     } catch (e) { /* storage unavailable: play without saving */ }
@@ -197,6 +502,9 @@
 
   HH.state = load();
   HH.save = save;
+
+  // Things that only last for this page visit (phone SMS inbox, login codes).
+  HH.session = { sms: [], pendingOtp: null };
 
   HH.reset = function () {
     HH.state = freshState();

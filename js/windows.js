@@ -1,4 +1,4 @@
-/* HackHub - NovaWin 11: boot splash, lock screen, Sticky Keys, SYSTEM command prompt, desktop. */
+/* gada.priyank - NovaWin 11: boot splash, lock screen, Sticky Keys, SYSTEM command prompt, desktop. */
 (function () {
   'use strict';
   const HH = window.HH;
@@ -129,7 +129,7 @@
       noPaths: true,
       banner: [
         'NovaWin 11 [Version 11.0.26100.1]',
-        '(c) HackHub Systems. All rights reserved.',
+        '(c) NovaWin Labs. All rights reserved.',
         '',
         'Sticky Keys shell opened as SYSTEM. Flag: FLAG{sticky_keys_shell}',
         'Type "help" for commands. Reset the admin password with: net user admin <password>'
@@ -194,7 +194,7 @@
     net(t, args) {
       if (args[0] !== 'user') return t.print('The syntax of this command is: net user', 'err');
       if (args.length === 1) {
-        return t.print('\\\\HACKHUB-PC User accounts\n\nadmin                    Guest\nThe command completed successfully.');
+        return t.print('\\\\NOVAWIN-PC User accounts\n\nadmin                    Guest\nThe command completed successfully.');
       }
       const name = args[1];
       if (name !== 'admin' && name !== 'Guest') {

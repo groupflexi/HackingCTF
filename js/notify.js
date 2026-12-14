@@ -1,4 +1,4 @@
-/* HackHub - notification toasts (top-right) and progress announcements. */
+/* gada.priyank - notification toasts (top-right) and progress announcements. */
 (function () {
   'use strict';
   const HH = window.HH;
@@ -15,7 +15,7 @@
   HH.notify = function (opts) {
     const toast = el('div', 'toast');
     const head = el('div', 'toast-head');
-    head.append(el('span', 'toast-icon', '◉'), el('span', 'toast-app', opts.app || 'HackHub'));
+    head.append(el('span', 'toast-icon', '◉'), el('span', 'toast-app', opts.app || 'gada.priyank'));
     toast.append(head, el('div', 'toast-title', opts.title || ''));
     if (opts.body) toast.append(el('div', 'toast-body', opts.body));
 

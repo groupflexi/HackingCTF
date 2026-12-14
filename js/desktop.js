@@ -1,4 +1,4 @@
-/* HackHub - desktop, windows, icons, taskbar and apps. */
+/* gada.priyank - desktop, windows, icons, taskbar and apps. */
 (function () {
   'use strict';
   const HH = window.HH;
@@ -263,7 +263,7 @@
   function openIntranet() {
     if (focusIfOpen('intranet')) return;
     const body = el('div', 'panel');
-    body.append(el('div', '', 'HackHub Lab Intranet — http://' + HH.TARGET));
+    body.append(el('div', '', 'gada.priyank Lab Intranet — http://' + HH.TARGET));
     body.append(el('div', 'tiny', 'ACCESS RESTRICTED. Authorized lab staff only.'));
     body.append(el('div', '', 'Status: host unreachable from this workstation. Use the Terminal to scan the network and find it.'));
     makeWindow('intranet', 'Lab Intranet', body, { w: 540, h: 200 });
@@ -278,12 +278,16 @@
   /* ---------- Icons ---------- */
 
   function openConnectApp() { HH.openConnect(); }
+  function openPhoneApp() { HH.openPhone(); }
+  function openBrowserApp() { HH.openBrowser(); }
 
   const ICONS = [
     { label: 'Terminal', glyph: '>_', open: openTerminal },
     { label: 'Connect @gada.priyank', svg: HH.CONNECT_ICON, open: openConnectApp },
     { label: 'Tasks', glyph: '✔', open: openTasks },
     { label: 'Files', glyph: '▤', open: openFiles },
+    { label: 'GChromo', glyph: '◐', open: openBrowserApp },
+    { label: 'Mango Phone', glyph: '▯', open: openPhoneApp },
     { label: 'Lab Intranet', glyph: '◎', open: openIntranet },
     { label: 'Trash', glyph: '⌫', open: openTrash }
   ];
@@ -314,6 +318,8 @@
     ['Connect @gada.priyank', openConnectApp],
     ['Tasks', openTasks],
     ['Files', openFiles],
+    ['GChromo', openBrowserApp],
+    ['Mango Phone', openPhoneApp],
     ['Lab Intranet', openIntranet],
     ['Trash', openTrash],
     null,

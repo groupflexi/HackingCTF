@@ -1,18 +1,34 @@
-# HackHub
+# gada.priyank
 
-A browser-based hacking game. You power on a firmware (BIOS) screen, choose which system to boot, and work through three levels:
+A browser-based hacking game. You power on a firmware (BIOS) screen, choose which system to boot, and work through eleven levels that use real-world security concepts: firmware attacks, Linux, Windows password recovery, a browser full of lab websites, CVE databases, manual pages, OS installation, Wi-Fi cracking, and a phone with OTP codes and a two-factor authenticator.
 
-1. **BIOS hacking:** get into the firmware setup, switch off Secure Boot, and boot an unsigned recovery stick.
-2. **HackHub Linux lab:** log in with `gada.priyank` / `access`, scan the lab network, crack the admin hash and gain root.
-3. **Cracking the NovaWin 11 password:** plant a Sticky Keys hook from Linux, get a SYSTEM prompt at the Windows-style lock screen, and reset the admin password.
-
-Each task earns **points** (they unlock hacks and never go down) and **coins** (spent on hints and solutions in the Connect app). Nothing needs to be installed to play.
+Every site, company, host and CVE in the game is invented for the lab. Nothing is fetched from the internet and nothing needs to be installed.
 
 - **Platforms:** Windows, macOS, Linux (anything with a modern web browser)
 
 ---
 
-## 1. Folder contents
+## 1. Levels
+
+| # | Level | Points | What you do |
+| --- | --- | --- | --- |
+| 1 | BIOS hacking | 45 | Get into Setup with the vendor default password, switch off Secure Boot, boot an unsigned recovery stick. |
+| 2 | gada.priyank Linux lab | 190 | Read notes, decode a hidden config, scan the lab network, crack the admin hash, gain root, clear the logs. |
+| 3 | Cracking the NovaWin 11 password | 85 | Plant a Sticky Keys hook from Linux, get a SYSTEM prompt at the lock screen, reset the admin password. |
+| 4 | Chodan browser security | 75 | Search an internet scanner for Apache servers, read ports, capture a host record. |
+| 5 | Total virus scan | 75 | Scan a URL, upload a file for a verdict, look up an IP address. |
+| 6 | Vulnerability database | 75 | Look up a CVE, read its CVSS metrics, read its advisory and references. |
+| 7 | Linux man pages | 75 | Read `man nc`, search with `man -k`, read `man ls` and related pages. |
+| 8 | Mithub CVE searches | 75 | Search a code host for a CVE, read a proof-of-concept README, download `exploit.py`. |
+| 9 | Install Arch Linux | 80 | Download and verify the Arch ISO, write it to a USB stick, install Arch to the target disk, boot it. |
+| 10 | Wi-Fi password cracking | 65 | Enable monitor mode, find the lab access point, capture a handshake or PMKID, crack the key. |
+| 11 | Phone, browser and accounts | 75 | Scan a QR code with the phone, search with Gugle, read HackDb, sign in to Gomale and Tweet with codes from your phone. |
+
+**Total: 915 points.** Each solved task gives points and the same number of coins.
+
+---
+
+## 2. Folder contents
 
 ```
 hackhub-game/
@@ -23,24 +39,30 @@ hackhub-game/
 │   └── style.css      Look and layout
 └── js/
     ├── state.js       Levels, tasks, hacks, points, coins, saving
-    ├── filesystem.js  Virtual file system (incl. the NovaWin 11 disk)
+    ├── filesystem.js  Virtual file system (home folder, Downloads, NovaWin disk)
     ├── terminal.js    Terminal and all Linux commands
+    ├── man.js         Manual pages for the man command
     ├── notify.js      Top-right notifications
+    ├── totp.js        Time-based one-time codes (used by the authenticator and Tweet)
     ├── bios.js        POST screen, F12 boot menu, BIOS Setup, USB recovery
     ├── windows.js     NovaWin 11: splash, lock screen, Sticky Keys, SYSTEM prompt
+    ├── arch.js        Arch Linux: live USB installer and installed system login
+    ├── phone.js       Mango Phone: Messages, Scan, Authenticator, Settings
+    ├── browser.js     GChromo browser: tabs, bookmarks, downloads, Gugle, Gomale, Tweet, MeTube, HackDb
+    ├── sites.js       Chodan, TotalVirus, Vul-DB and Mithub
     ├── connect.js     "Connect @gada.priyank" guide book and solutions shop
-    ├── desktop.js     HackHub Linux desktop, windows, icons, taskbar
+    ├── desktop.js     gada.priyank Linux desktop, windows, icons, taskbar
     ├── boot.js        Text screens and the Linux kernel log and login
     └── main.js        Startup flow: POST -> setup or boot menu -> chosen OS
 ```
 
 ---
 
-## 2. Install Git (optional)
+## 3. Install Git (optional)
 
-You only need Git if you want to download the project with `git clone` or keep it under version control. If you just want to play, skip this section and use the ZIP download in step 3.
+You only need Git if you want to download the project with `git clone` or keep it under version control. If you just want to play, skip this section and use the ZIP download in step 4.
 
-Check whether Git is already installed by running:
+Check whether Git is already installed:
 
 ```
 git --version
@@ -72,8 +94,6 @@ Option B, with Homebrew (if you have it):
 brew install git
 ```
 
-Verify with `git --version`.
-
 ### Linux
 
 Debian / Ubuntu / Linux Mint:
@@ -100,11 +120,7 @@ openSUSE:
 sudo zypper install git
 ```
 
-Verify with `git --version`.
-
 ### First-time Git setup (all systems)
-
-Tell Git who you are, once per computer:
 
 ```bash
 git config --global user.name "Your Name"
@@ -113,7 +129,7 @@ git config --global user.email "you@example.com"
 
 ---
 
-## 3. Get the project
+## 4. Get the project
 
 **Option A: clone with Git** (replace the URL with your repository's URL):
 
@@ -130,20 +146,12 @@ cd hackhub-game
 cd hackhub-game
 git init
 git add .
-git commit -m "Initial HackHub game"
-```
-
-To share it on GitHub, create an empty repository there, then run:
-
-```bash
-git branch -M main
-git remote add origin https://github.com/<your-account>/hackhub-game.git
-git push -u origin main
+git commit -m "Initial gada.priyank game"
 ```
 
 ---
 
-## 4. Play
+## 5. Play
 
 ### Windows, macOS, Linux (simplest)
 
@@ -169,12 +177,12 @@ Use the latest version of Chrome, Edge, Firefox or Safari.
 
 ---
 
-## 5. Controls
+## 6. Controls
 
 | Action | Input |
 | --- | --- |
 | Open BIOS Setup at power-on | `DEL` or `F2` |
-| Open the boot menu (choose Linux, Windows or USB) | `F12` |
+| Open the boot menu (choose Linux, Windows, USB or Arch) | `F12` |
 | Save and exit BIOS Setup | `F10` |
 | Leave BIOS Setup without saving | `Esc` |
 | Move between Setup tabs / items | `←` `→` / `↑` `↓` |
@@ -194,28 +202,95 @@ Open the **Tasks** app to see objectives, hints, and a box where you can submit 
 
 ---
 
-## 6. Levels, points and coins
+## 7. GChromo browser
 
-- **Points** are your lifetime score. They never go down. They unlock hacks: `crack` at 50, `exploit` at 100, `clean` at 150.
+Open **GChromo** from the desktop icons or the Start menu. Inside the browser:
+
+- **Address bar:** type a site name such as `chodan.website`, or search from a site's search box.
+- **Tabs:** `+` opens a new tab, `×` on a tab closes it.
+- **Bookmarks bar:** one-click links to every lab site.
+- **Back, forward and reload** buttons work per tab.
+- **Downloads:** files a site saves go to `~/Downloads`, and a bar under the page confirms it. You can read them in Files or with `ls ~/Downloads` in the terminal.
+
+Lab sites:
+
+| Site | Address | What it is |
+| --- | --- | --- |
+| Gugle | `gugle.lab` | Search engine |
+| Gomale | `gomale.lab` | Mail, with a code sent to your phone |
+| Tweet | `tweet.lab` | Social network, with password and authenticator code |
+| MeTube | `metube.lab` | Video site |
+| HackDb | `hackdb.lab` | Exploit database |
+| Chodan | `chodan.website` | Internet scanner: search services, read ports and host records |
+| TotalVirus | `totalvirus.website` | Scanner for URLs, files and IP addresses |
+| Vul-DB | `vul-db.website` | CVE database with summary, CVSS and advisory tabs |
+| Mithub | `mithub.website` | Code host with proof-of-concept repositories |
+
+From the Linux terminal, `browser <address>` opens GChromo at a site, for example `browser chodan.website`.
+
+---
+
+## 8. Mango Phone
+
+Open **Mango Phone** from the desktop or Start menu. It has four apps:
+
+- **Messages:** verification codes arrive here.
+- **Scan:** scan the GuestNet router code to find its Wi-Fi password.
+- **Authenticator:** a six-digit code that changes every 30 seconds, for the Tweet account.
+- **Settings:** basic phone information.
+
+---
+
+## 9. Commands
+
+Type `help` in the Linux terminal for the full list. Some useful ones:
+
+- `man <command>` reads a manual page. `man -k <word>` searches the manual index.
+- `browser <address>` opens GChromo at an address.
+- `submit FLAG{...}` submits a flag you found.
+- `tasks` lists every objective with its status. `points` shows points, coins and the next hack.
+- `hint [task number]` shows a hint.
+- `help <command>` explains one command.
+
+Hacks unlock with points: `scan` is free, `crack` unlocks at 50 points, `exploit` at 100, and `clean` at 150.
+
+---
+
+## 10. Levels, points and coins
+
+- **Points** are your lifetime score. They never go down. They unlock hacks.
 - **Coins** are your spendable wallet. You earn one coin per point from each solved task. Spend them in the **Connect @gada.priyank** app on hints (5 coins) or full solutions (15 coins).
 - **Flags** look like `FLAG{...}`. Submit them with `submit FLAG{...}` in the terminal, or in the Tasks window.
 - Notifications appear top-right when you start an objective, solve a task, unlock a hack, or first use a command. They explain what you did and how the command works.
 
-## 7. Progress and saving
+---
+
+## 11. Progress and saving
 
 - Progress is saved in your browser (localStorage). It stays after you close the page.
 - Progress is per browser and per computer. A different browser starts from zero.
 - To start over, type `reset --confirm` in the Linux Terminal.
+- Phone messages and login codes last only for the current page visit.
 - The game is fully offline. No account, internet connection or server is needed.
 
 ---
 
-## 8. Troubleshooting
+## 12. Sources for the lab content
 
-- **Nothing happens when I double-click `index.html`:** use the local server option in section 4.
+- **BIOS attacks:** the firmware level follows common firmware attack methods such as default passwords, Secure Boot bypass and unsigned boot images (see the overview at startupdefense.io, "BIOS attack").
+- **Wi-Fi cracking:** the Wi-Fi level follows the tools reference in the HackTricks pentesting Wi-Fi section (book.hacktricks.xyz, "Pentesting Wi-Fi"): airmon-ng, airodump-ng, aireplay-ng, aircrack-ng, hcxdumptool, hcxpcaptool and hashcat mode 16800.
+
+---
+
+## 13. Troubleshooting
+
+- **Nothing happens when I double-click `index.html`:** use the local server option in section 5.
 - **Keyboard input doesn't work:** click inside the Terminal window first.
 - **Progress disappeared:** you probably opened the game in a different browser or in a private/incognito window. Private windows don't keep saved data after closing.
 - **Setup password:** the board serial is shown on the POST screen. The task hint explains how the vendor default is built from it.
-- **Sticky Keys does nothing:** the lock screen only opens a SYSTEM prompt after you replace the Sticky Keys program from HackHub Linux (`mount` and `cp`).
+- **Sticky Keys does nothing:** the lock screen only opens a SYSTEM prompt after you replace the Sticky Keys program from the Linux terminal (`mount` and `cp`).
+- **Arch boot entry missing:** it appears in the boot menu only after you install Arch with `bootctl install`.
+- **Authenticator code rejected:** codes change every 30 seconds. Use the code that is shown when you log in, and check the time on your device.
+- **Download did not appear:** check `ls ~/Downloads`. The download bar under the browser page shows where the file was saved.
 - **`git` is not recognized (Windows):** close and reopen your terminal after installing Git.
 - **`python3` not found (Windows):** use `python` instead.

@@ -1,22 +1,30 @@
-/* HackHub - firmware: POST screen, F12 boot menu, BIOS Setup utility, USB recovery boot. */
+/* gada.priyank - firmware: POST screen, F12 boot menu, BIOS Setup utility, USB recovery boot. */
 (function () {
   'use strict';
   const HH = window.HH;
 
   const DEVICE_NAMES = {
-    linux: 'HackHub Linux (SATA0)',
+    linux: 'gada.priyank Linux (SATA0)',
     windows: 'NovaWin 11 (SATA1)',
-    usb: 'USB0: RECOVERY-STICK'
+    usb: 'USB0: RECOVERY-STICK',
+    usbarch: 'USB1: ARCH-LIVE',
+    arch: 'Arch Linux (SATA2)'
   };
   HH.DEVICE_NAMES = DEVICE_NAMES;
 
-  const DEFAULT_ORDER = ['linux', 'windows', 'usb'];
+  // A device is bootable only when it has something on it.
+  HH.deviceAvailable = function (d) {
+    if (d === 'usbarch') return !!HH.state.archUsbWritten;
+    if (d === 'arch') return !!HH.state.archInstalled;
+    return true;
+  };
+
   const biosEl = document.getElementById('bios');
 
   const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 
   function firstBootable(order) {
-    return order[0] || 'linux';
+    return order.find(d => HH.deviceAvailable(d)) || 'linux';
   }
 
   /* ---------- POST screen ---------- */
@@ -29,13 +37,13 @@
       const draw = () => {
         const order = HH.state.bios.bootOrder;
         HH.screenText([
-          `${HH.BIOS_VENDOR}   (c) 2026 HackHub Systems`,
+          `${HH.BIOS_VENDOR}   (c) 2026 gada.priyank Labs`,
           `Board S/N: ${HH.BIOS_SERIAL}`,
           'CPU: x86_64 octa-core @ 3.60GHz',
           'Memory test: 16384MB ........................ OK',
           '',
-          'Storage:  SATA0 HACKHUB-VDISK 256GB   SATA1 NOVAWIN-VDISK 128GB',
-          '          USB0  RECOVERY-STICK 8GB',
+          'Storage:  SATA0 GADA-VDISK 256GB   SATA1 NOVAWIN-VDISK 128GB   SATA2 ARCH-TARGET 64GB',
+          '          USB0  RECOVERY-STICK 8GB   USB1  BLANK-STICK 16GB',
           '',
           '[DEL] BIOS Setup     [F12] Boot Menu',
           '',
@@ -69,13 +77,11 @@
   // Resolves to 'linux' | 'windows' | 'usb' | 'setup' | 'back'.
   HH.bootMenu = function () {
     return new Promise(resolve => {
-      const items = [
-        { id: 'linux', label: DEVICE_NAMES.linux },
-        { id: 'windows', label: DEVICE_NAMES.windows },
-        { id: 'usb', label: DEVICE_NAMES.usb },
-        { id: 'setup', label: 'Enter BIOS Setup' },
-        { id: 'back', label: 'Return to POST screen' }
-      ];
+      const items = ['linux', 'windows', 'usb', 'usbarch', 'arch']
+        .filter(d => HH.deviceAvailable(d))
+        .map(d => ({ id: d, label: DEVICE_NAMES[d] }));
+      items.push({ id: 'setup', label: 'Enter BIOS Setup' });
+      items.push({ id: 'back', label: 'Return to POST screen' });
       let idx = 0;
       const draw = () => {
         HH.screenText([
@@ -181,7 +187,7 @@
               ['Board Serial', HH.BIOS_SERIAL],
               ['Processor', 'x86_64 octa-core @ 3.60GHz'],
               ['Total Memory', '16384 MB'],
-              ['Storage', 'SATA0 HACKHUB-VDISK 256GB'],
+              ['Storage', 'SATA0 GADA-VDISK 256GB'],
               ['System Time', new Date().toLocaleTimeString()]
             ];
           case 'Advanced':
@@ -209,7 +215,7 @@
             return [
               ...pendingOrder.map((id, i) => [
                 `${i + 1}. ${DEVICE_NAMES[id]}`,
-                i === 0 ? 'first' : ''
+                HH.deviceAvailable(id) ? (i === 0 ? 'first' : '') : '(not present)'
               ]),
               ['Fast Boot', advanced.fastBoot]
             ];
@@ -218,7 +224,7 @@
               ['Save Changes and Exit (F10)', '', () => finish('saved')],
               ['Discard Changes and Exit (Esc)', '', () => finish('discarded')],
               ['Restore Defaults', '', () => {
-                pendingOrder.splice(0, pendingOrder.length, ...DEFAULT_ORDER);
+                pendingOrder.splice(0, pendingOrder.length, ...HH.DEFAULT_ORDER);
                 msg = 'Defaults restored. Press F10 to save.';
               }]
             ];
@@ -298,5 +304,4 @@
   }
 
   HH.firstBootable = firstBootable;
-  HH.DEFAULT_ORDER = DEFAULT_ORDER;
 })();
