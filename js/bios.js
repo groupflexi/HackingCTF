@@ -4,7 +4,7 @@
   const HH = window.HH;
 
   const DEVICE_NAMES = {
-    linux: 'gada.priyank Linux (SATA0)',
+    linux: 'Kali Linux (SATA0)',
     windows: 'NovaWin 11 (SATA1)',
     usb: 'USB0: RECOVERY-STICK',
     usbarch: 'USB1: ARCH-LIVE',

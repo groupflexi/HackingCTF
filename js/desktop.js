@@ -280,6 +280,9 @@
   function openConnectApp() { HH.openConnect(); }
   function openPhoneApp() { HH.openPhone(); }
   function openBrowserApp() { HH.openBrowser(); }
+  function openStoreApp() { HH.openStore(); }
+  function openGhidraApp() { HH.openGhidra(); }
+  const ghidraInstalled = () => !!HH.state.apps.ghidra;
 
   const ICONS = [
     { label: 'Terminal', glyph: '>_', open: openTerminal },
@@ -289,12 +292,14 @@
     { label: 'GChromo', glyph: '◐', open: openBrowserApp },
     { label: 'Mango Phone', glyph: '▯', open: openPhoneApp },
     { label: 'Lab Intranet', glyph: '◎', open: openIntranet },
+    { label: 'Software Center', glyph: '⬇', open: openStoreApp },
+    { label: 'Ghidra', glyph: '◈', open: openGhidraApp, when: ghidraInstalled },
     { label: 'Trash', glyph: '⌫', open: openTrash }
   ];
 
   function renderIcons() {
     iconsEl.innerHTML = '';
-    ICONS.forEach(ic => {
+    ICONS.filter(ic => !ic.when || ic.when()).forEach(ic => {
       const b = el('button', 'icon');
       const glyph = el('span', 'glyph');
       if (ic.svg) glyph.innerHTML = ic.svg;
@@ -321,6 +326,8 @@
     ['GChromo', openBrowserApp],
     ['Mango Phone', openPhoneApp],
     ['Lab Intranet', openIntranet],
+    ['Software Center', openStoreApp],
+    ['Ghidra', openGhidraApp, ghidraInstalled],
     ['Trash', openTrash],
     null,
     ['Log out', () => HH.logout()],
@@ -331,6 +338,7 @@
     startMenu.innerHTML = '';
     MENU.forEach(item => {
       if (!item) { startMenu.append(el('hr')); return; }
+      if (item[2] && !item[2]()) return;
       const b = el('button', '', item[0]);
       b.addEventListener('click', () => {
         startMenu.hidden = true;
@@ -351,7 +359,11 @@
   function updateTray() {
     pointsEl.textContent = `Coins: ${HH.state.coins}   Points: ${HH.state.points}`;
   }
-  document.addEventListener('hh:state', updateTray);
+  // Installing an app (Software Center) adds its icon and menu entry straight away.
+  document.addEventListener('hh:state', () => {
+    updateTray();
+    if (!desktop.hidden) { renderIcons(); buildMenu(); }
+  });
 
   function tick() {
     clockEl.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });

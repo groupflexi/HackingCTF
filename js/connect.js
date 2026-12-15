@@ -36,7 +36,7 @@
       ]
     },
     {
-      title: 'Dual boot: gada.priyank Linux and NovaWin 11',
+      title: 'Dual boot: Kali Linux and NovaWin 11',
       body: [
         'One machine can hold two systems on separate disks. The boot order decides which one starts by default.',
         'Press F12 at POST to pick a system once, without changing the boot order.',
@@ -107,6 +107,58 @@
         'Code hosting sites keep proof-of-concept (PoC) code for a CVE: a README that explains the flaw, and a script such as exploit.py.',
         'Search by CVE id, open the repository, and read the README and LICENSE before you look at the code.',
         'Lab rule: the PoC files in this game are stubs that only print what they would test. Real exploits are only for systems you own or have permission to test.'
+      ]
+    },
+    {
+      title: 'Linux command line basics (1.1 Terminal)',
+      body: [
+        'In cyber security, Linux is everywhere: servers, security tools and hacking environments. Before you can defend systems or investigate incidents, you need to move around Kali Linux from the command line.',
+        'The terminal is a text interface for controlling the system. You type a command and the system does exactly that. Analysts use it because it is faster than clicking, it gives more control, and many security tools only run there.',
+        'Open it from the Desktop, or from the start menu. The prompt shows your user, the machine name and the folder you are in, for example ┌──(gada.priyank㉿kali)-[~] with └─$ on the line below.',
+        'Lab storyline: you are the new IT support engineer on the Cyber Operations Support Team. Your supervisor left a note asking you to explore the terminal and collect a system report.'
+      ]
+    },
+    {
+      title: 'Navigating the file system (1.2 pwd, ls, cd, cat, find)',
+      body: [
+        'pwd (print working directory) shows the folder you are in. Your home folder is ~, which is /home/gada.priyank.',
+        'ls lists the contents of a folder. ls -l adds details such as permissions, owner, size and date. Hidden files start with a dot, so use ls -a (or ls -al) to show them.',
+        'cd <folder> moves into a folder. cd .. moves up one level. cd with no folder goes back to your home folder.',
+        'cat <file> prints the content of a file. Use it to read text files such as notes and reports.',
+        'find <folder> -name <name> searches a folder tree for a file by name and prints its full path. Use ~ as the folder to search your whole home folder. Searches can take a moment on large trees.',
+        'Use the full path that find prints with cd, then ls to confirm the file is there, and cat to read it.'
+      ]
+    },
+    {
+      title: 'System information (1.3 uname, whoami, df -h)',
+      body: [
+        'whoami prints the user you are logged in as.',
+        'uname -a prints a full line of system information: the kernel name (Linux), the machine name, the kernel version, the build date, the hardware type and the operating system. Plain uname prints only the kernel name.',
+        'df -h shows disk space for each file system. -h means human-readable, so sizes read as 12G or 774M instead of long byte counts. tmpfs entries are temporary file systems kept in memory, not on the physical disk.',
+        'cat /etc/os-release prints the distribution details (name, version and ID). It is clearer than uname for finding the distribution name.',
+        'Each step in the system report is a small command. Combine them, write the results down, and check the answer against the file that the supervisor asked for.'
+      ]
+    },
+    {
+      title: 'Advanced static analysis (malware reverse engineering)',
+      body: [
+        'Static analysis studies a program without running it. You examine its code, its file headers and its static properties. The goal is to understand what the program does, find its weaknesses, and write signatures that detect it.',
+        'Dynamic analysis runs the program in a controlled lab and watches what it does. Advanced static analysis goes deeper: it uncovers hidden or obfuscated code by reading the disassembly and the decompiled code.',
+        'A compiler turns C or C++ source into an executable. A disassembler translates the machine code back into assembly instructions. Read them with the addresses, the opcodes (the raw bytes), the instruction (PUSH, MOV, CALL, CMP, JNE and so on), the operands, and any comments.',
+        'Basic tools in this lab: file identifies the type of a file, strings lists readable text inside it, xxd shows raw bytes, and objdump -d disassembles code.',
+        'Analysis steps: identify the entry point and the system calls it makes; find the code sections; follow the control flow (which branch runs under which condition); trace which functions are called; then decide what the program does and where its weak point is.',
+        'Pattern to watch for: a comparison (CMP) followed by a conditional jump (JE, JNE, JG and so on). The jump decides which code path runs, such as access granted or access denied.'
+      ]
+    },
+    {
+      title: 'Ghidra reverse engineering tool',
+      body: [
+        'Ghidra is a free, open-source reverse engineering tool. It analyses compiled code and can decompile it into readable pseudo-C, disassemble it into assembly, and help you navigate the structure of a program. Install it from Software Center first.',
+        'Workflow: open Ghidra and create a Non-Shared project (it stays private to you). Use File > Import File to bring in HelloWorld.exe from the Desktop. Double-click the program, answer Yes to analyse it, keep the default options and wait until the progress reaches 100%.',
+        'Code Browser layout: Program Trees lists the sections (.text holds code, .rdata holds read-only data such as strings, .data holds variables). Symbol Tree lists Imports (functions from other libraries), Exports and Functions. Listing shows the disassembly with columns for address, bytes, instruction, operands and comments. Decompile shows the pseudo-C for the selected function.',
+        'Search > For Strings lists every string Ghidra found in the program. Strings often reveal what the program prints and which APIs it uses.',
+        'Ghidra usually opens at the entry point, not at main(). Two ways to reach main: follow the call chain from the entry (entry calls __tmainCRTStartup, which calls _main), or type main in the Symbol Tree filter and double-click _main.',
+        'In this lab, _main calls MessageBoxA with the strings "Hello World" and "HelloWorld". Push instructions set up the arguments before the CALL. This is how you recognise a message box in assembly.'
       ]
     }
   ];

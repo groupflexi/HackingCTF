@@ -25,7 +25,7 @@
     }
   }
 
-  // Logging out of gada.priyank Linux returns to its login prompt, not to POST.
+  // Logging out of Kali Linux returns to its login prompt, not to POST.
   HH.logout = async function () {
     HH.closeAllWindows();
     HH.hideDesktop();

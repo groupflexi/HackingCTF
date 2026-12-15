@@ -1,6 +1,6 @@
 # gada.priyank
 
-A browser-based hacking game. You power on a firmware (BIOS) screen, choose which system to boot, and work through eleven levels that use real-world security concepts: firmware attacks, Linux, Windows password recovery, a browser full of lab websites, CVE databases, manual pages, OS installation, Wi-Fi cracking, and a phone with OTP codes and a two-factor authenticator.
+A browser-based hacking game. You power on a firmware (BIOS) screen, choose which system to boot, and work through fourteen levels that use real-world security concepts: firmware attacks, Linux, Windows password recovery, a browser full of lab websites, CVE databases, manual pages, OS installation, Wi-Fi cracking, a phone with OTP codes and a two-factor authenticator, Linux command line basics, static analysis of a program, and reverse engineering with Ghidra.
 
 Every site, company, host and CVE in the game is invented for the lab. Nothing is fetched from the internet and nothing needs to be installed.
 
@@ -13,7 +13,7 @@ Every site, company, host and CVE in the game is invented for the lab. Nothing i
 | # | Level | Points | What you do |
 | --- | --- | --- | --- |
 | 1 | BIOS hacking | 45 | Get into Setup with the vendor default password, switch off Secure Boot, boot an unsigned recovery stick. |
-| 2 | gada.priyank Linux lab | 190 | Read notes, decode a hidden config, scan the lab network, crack the admin hash, gain root, clear the logs. |
+| 2 | Kali Linux lab | 190 | Read notes, decode a hidden config, scan the lab network, crack the admin hash, gain root, clear the logs. |
 | 3 | Cracking the NovaWin 11 password | 85 | Plant a Sticky Keys hook from Linux, get a SYSTEM prompt at the lock screen, reset the admin password. |
 | 4 | Chodan browser security | 75 | Search an internet scanner for Apache servers, read ports, capture a host record. |
 | 5 | Total virus scan | 75 | Scan a URL, upload a file for a verdict, look up an IP address. |
@@ -23,8 +23,11 @@ Every site, company, host and CVE in the game is invented for the lab. Nothing i
 | 9 | Install Arch Linux | 80 | Download and verify the Arch ISO, write it to a USB stick, install Arch to the target disk, boot it. |
 | 10 | Wi-Fi password cracking | 65 | Enable monitor mode, find the lab access point, capture a handshake or PMKID, crack the key. |
 | 11 | Phone, browser and accounts | 75 | Scan a QR code with the phone, search with Gugle, read HackDb, sign in to Gomale and Tweet with codes from your phone. |
+| 12 | Linux command line basics | 85 | Use pwd, ls (with -a and -l), cd, cat and find. Read hidden files, collect a system report with whoami, uname -a, df -h and /etc/os-release, and finish the Day 1 mini challenge. Six tasks. |
+| 13 | Advanced static analysis | 70 | Study a sample without running it: identify it with file, pull text with strings, read raw bytes with xxd, disassemble with objdump -d, and follow a comparison and jump in check_license. Five tasks. |
+| 14 | Ghidra reverse engineering | 105 | Install Ghidra from the Software Center, create a Non-Shared project, import HelloWorld.exe, analyse it, search its strings, find the MessageBoxA call in .text, and find main() with the Symbol Tree filter. Seven tasks. |
 
-**Total: 915 points.** Each solved task gives points and the same number of coins.
+**Total: 1175 points.** Each solved task gives points and the same number of coins.
 
 ---
 
@@ -40,7 +43,8 @@ hackhub-game/
 └── js/
     ├── state.js       Levels, tasks, hacks, points, coins, saving
     ├── filesystem.js  Virtual file system (home folder, Downloads, NovaWin disk)
-    ├── terminal.js    Terminal and all Linux commands
+    ├── terminal.js    Terminal and the core Linux commands (help, ls, cd, cat, uname, ...)
+    ├── cli.js         find, df, file, strings, xxd, objdump and ghidra commands
     ├── man.js         Manual pages for the man command
     ├── notify.js      Top-right notifications
     ├── totp.js        Time-based one-time codes (used by the authenticator and Tweet)
@@ -50,8 +54,10 @@ hackhub-game/
     ├── phone.js       Mango Phone: Messages, Scan, Authenticator, Settings
     ├── browser.js     GChromo browser: tabs, bookmarks, downloads, Gugle, Gomale, Tweet, MeTube, HackDb
     ├── sites.js       Chodan, TotalVirus, Vul-DB and Mithub
+    ├── store.js       Software Center: installs Ghidra (and two extra apps)
+    ├── ghidra.js      Ghidra mock: Project Manager, import, analysis, Code Browser, strings search
     ├── connect.js     "Connect @gada.priyank" guide book and solutions shop
-    ├── desktop.js     gada.priyank Linux desktop, windows, icons, taskbar
+    ├── desktop.js     Kali Linux desktop: top panel, windows, icons, Applications menu
     ├── boot.js        Text screens and the Linux kernel log and login
     └── main.js        Startup flow: POST -> setup or boot menu -> chosen OS
 ```
@@ -278,6 +284,9 @@ Hacks unlock with points: `scan` is free, `crack` unlocks at 50 points, `exploit
 ## 12. Sources for the lab content
 
 - **BIOS attacks:** the firmware level follows common firmware attack methods such as default passwords, Secure Boot bypass and unsigned boot images (see the overview at startupdefense.io, "BIOS attack").
+- **Command line basics (level 12):** follows the Linux command line introduction in the lab help text: the terminal, pwd, ls, cd, cat, find, whoami, uname, df and os-release.
+- **Static analysis (level 13):** follows the introduction to advanced static analysis of malware: static versus dynamic analysis, disassemblers, entry points, control flow and comparisons. The sample is a harmless lab file, and its disassembly is written for the game.
+- **Ghidra (level 14):** Ghidra is a free, open-source reverse engineering tool. The Ghidra in this game is an in-game mock of its layout (Project Manager, Code Browser, Listing, Decompile, Symbol Tree, For Strings), built from the lab help text. It is not the real program, and its screens are not screenshots. Other tools named in the source notes are replaced by the lab’s own command names.
 - **Wi-Fi cracking:** the Wi-Fi level follows the tools reference in the HackTricks pentesting Wi-Fi section (book.hacktricks.xyz, "Pentesting Wi-Fi"): airmon-ng, airodump-ng, aireplay-ng, aircrack-ng, hcxdumptool, hcxpcaptool and hashcat mode 16800.
 
 ---
@@ -292,5 +301,8 @@ Hacks unlock with points: `scan` is free, `crack` unlocks at 50 points, `exploit
 - **Arch boot entry missing:** it appears in the boot menu only after you install Arch with `bootctl install`.
 - **Authenticator code rejected:** codes change every 30 seconds. Use the code that is shown when you log in, and check the time on your device.
 - **Download did not appear:** check `ls ~/Downloads`. The download bar under the browser page shows where the file was saved.
+- **Ghidra is missing from the Desktop:** open Software Center from the start menu, install Ghidra, then the Ghidra icon appears.
+- **`ghidra: command not found`:** the terminal command works only after Ghidra is installed in Software Center.
+- **Strings or listing are empty in Ghidra:** finish the analysis first (100%). Code and strings only show after analysis.
 - **`git` is not recognized (Windows):** close and reopen your terminal after installing Git.
 - **`python3` not found (Windows):** use `python` instead.

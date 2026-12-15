@@ -47,54 +47,54 @@ html, body {
   caret-color: #fff;
 }
 
-/* ---------- Desktop ---------- */
+/* ---------- Desktop: Kali Linux look (dark wallpaper, top panel, Xfce-style windows) ---------- */
 #desktop {
-  background: radial-gradient(ellipse at 30% 20%, #15324a 0%, #0a1620 45%, #05090d 100%);
+  font-family: "Cantarell", "Ubuntu", "Noto Sans", "Segoe UI", system-ui, sans-serif;
+  background:
+    radial-gradient(ellipse 55% 60% at 80% 45%, rgba(54, 123, 240, 0.30) 0%, rgba(54, 123, 240, 0) 70%),
+    radial-gradient(ellipse 80% 80% at 15% 90%, #13203a 0%, #0a0f18 60%, #05070b 100%);
   animation: fadein 0.6s ease;
 }
 @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
 
 #icons {
   position: absolute;
-  top: 16px;
-  left: 12px;
+  top: 44px;
+  left: 10px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 6px;
 }
 .icon {
   width: 96px;
   background: none;
   border: 1px solid transparent;
-  color: var(--fg);
+  color: #eef2f6;
   font: inherit;
-  padding: 6px 4px;
-  border-radius: 6px;
+  padding: 4px;
+  border-radius: 4px;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
 }
 .icon .glyph {
   width: 46px;
   height: 46px;
   display: grid;
   place-items: center;
-  border-radius: 10px;
-  background: linear-gradient(145deg, #1d2e3d, #0f1822);
-  border: 1px solid #2a3f52;
-  font-size: 18px;
-  color: var(--accent);
+  font-size: 24px;
+  color: #d9e4f2;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
 }
-.icon .label { font-size: 12px; text-align: center; text-shadow: 0 1px 2px #000; }
-.icon.selected { background: rgba(74, 163, 255, 0.18); border-color: rgba(74, 163, 255, 0.5); }
+.icon .label { font-size: 12px; text-align: center; text-shadow: 0 1px 3px #000; line-height: 1.2; }
+.icon.selected { background: rgba(54, 123, 240, 0.35); border-color: rgba(54, 123, 240, 0.7); }
 
 /* ---------- Windows ---------- */
 #windows {
   position: absolute;
-  top: 0; left: 0; right: 0;
-  bottom: 44px;
+  top: 30px; left: 0; right: 0; bottom: 0;
   pointer-events: none;
 }
 .win {
@@ -103,10 +103,10 @@ html, body {
   flex-direction: column;
   min-width: 280px;
   min-height: 200px;
-  background: #0e151d;
-  border: 1px solid #2b3d4e;
-  border-radius: 8px;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+  background: #232629;
+  border: 1px solid #111317;
+  border-radius: 6px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
   overflow: hidden;
   pointer-events: auto;
 }
@@ -114,92 +114,107 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #1a2634;
-  padding: 6px 10px;
+  background: linear-gradient(#2e3236, #24272b);
+  padding: 5px 8px;
   cursor: move;
   user-select: none;
+  font-family: "Cantarell", "Ubuntu", "Noto Sans", system-ui, sans-serif;
   font-size: 13px;
-  border-bottom: 1px solid #2b3d4e;
+  border-bottom: 1px solid #111317;
 }
-.win-title { color: #dbe7ef; }
-.win-btns { display: flex; gap: 6px; }
+.win-title { color: #e3e8ee; }
+.win-btns { display: flex; gap: 4px; }
 .win-btn {
-  background: #243444;
-  color: #cfe0ec;
-  border: none;
-  width: 24px;
-  height: 20px;
-  border-radius: 4px;
+  background: transparent;
+  color: #c7ced6;
+  border: 1px solid #3a3f45;
+  width: 22px;
+  height: 18px;
+  border-radius: 3px;
   cursor: pointer;
   font: inherit;
+  font-size: 12px;
+  line-height: 1;
 }
-.win-btn.close:hover { background: #8a2f35; }
+.win-btn:hover { background: #3a3f45; }
+.win-btn.close:hover { background: #b84a4a; border-color: #b84a4a; color: #fff; }
 .win-body {
   flex: 1;
   min-height: 0;
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  background: #111316;
 }
 
-/* ---------- Taskbar ---------- */
+/* ---------- Top panel (Applications, window list, tray) ---------- */
 #taskbar {
   position: absolute;
-  left: 0; right: 0; bottom: 0;
-  height: 44px;
+  left: 0; right: 0; top: 0;
+  height: 30px;
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 0 8px;
-  background: rgba(8, 13, 18, 0.94);
-  border-top: 1px solid #1e2c39;
+  gap: 6px;
+  padding: 0 4px;
+  background: linear-gradient(#1d2025, #16191e);
+  border-bottom: 1px solid #0b0d10;
+  font-family: "Cantarell", "Ubuntu", "Noto Sans", system-ui, sans-serif;
 }
 #start-btn {
-  width: 38px;
-  height: 32px;
-  background: linear-gradient(145deg, #1d4f7a, #0f2c44);
-  border: none;
-  color: #dff3ff;
-  border-radius: 6px;
-  font-size: 18px;
+  height: 24px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: #eef2f6;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 13px;
   cursor: pointer;
 }
-#task-buttons { display: flex; gap: 6px; flex: 1; overflow-x: auto; }
+#start-btn:hover { background: #2a2f36; border-color: #3a414b; }
+.kali-mark { color: #367bf0; font-size: 14px; }
+#task-buttons { display: flex; gap: 4px; flex: 1; overflow-x: auto; }
 .task-btn {
-  background: #17232e;
-  color: #cfe0ec;
-  border: 1px solid #243444;
-  border-radius: 5px;
-  padding: 5px 12px;
+  background: #22262c;
+  color: #d8dee6;
+  border: 1px solid #2d333b;
+  border-radius: 4px;
+  padding: 2px 10px;
   font: inherit;
   font-size: 12px;
   cursor: pointer;
   white-space: nowrap;
 }
-.task-btn.active { border-color: var(--accent2); background: #1c3347; }
-#tray { display: flex; align-items: center; gap: 12px; font-size: 12px; }
-#points-tray { color: var(--accent); }
-#clock { color: var(--dim); }
+.task-btn.active { border-color: #367bf0; background: #293a55; }
+#tray { display: flex; align-items: center; gap: 12px; font-size: 12px; color: #dfe6ee; padding-right: 4px; }
+#points-tray { color: #7fb4ff; }
+#clock { color: #eef2f6; }
 #logout-btn {
-  background: none;
-  border: 1px solid #2b3d4e;
-  color: var(--fg);
-  border-radius: 5px;
-  padding: 4px 8px;
+  background: transparent;
+  border: 1px solid #3a414b;
+  color: #eef2f6;
+  border-radius: 4px;
+  padding: 2px 8px;
   font: inherit;
   font-size: 12px;
   cursor: pointer;
 }
+#logout-btn:hover { background: #2a2f36; }
 #start-menu {
   position: absolute;
-  left: 8px;
-  bottom: 52px;
-  width: 220px;
-  background: #0e161f;
-  border: 1px solid #2b3d4e;
-  border-radius: 8px;
+  left: 4px;
+  top: 34px;
+  bottom: auto;
+  width: 240px;
+  background: #1d2025;
+  border: 1px solid #0b0d10;
+  border-radius: 6px;
   padding: 6px;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  font-family: "Cantarell", "Ubuntu", "Noto Sans", system-ui, sans-serif;
 }
 #start-menu button {
   display: block;
@@ -207,14 +222,15 @@ html, body {
   text-align: left;
   background: none;
   border: none;
-  color: var(--fg);
-  padding: 8px 10px;
+  color: #e3e8ee;
+  padding: 6px 10px;
   font: inherit;
-  border-radius: 5px;
+  font-size: 13px;
+  border-radius: 4px;
   cursor: pointer;
 }
-#start-menu button:hover { background: #1a2a38; }
-#start-menu hr { border: none; border-top: 1px solid #1f2d3a; margin: 6px 0; }
+#start-menu button:hover { background: #2d5ea8; color: #fff; }
+#start-menu hr { border: none; border-top: 1px solid #2c323a; margin: 6px 0; }
 
 /* ---------- Terminal ---------- */
 .term-host { flex: 1; min-height: 0; }
@@ -231,7 +247,7 @@ html, body {
 .term-line { white-space: pre-wrap; word-break: break-word; }
 .term-line.err { color: var(--warn); }
 .term-line.ok { color: var(--accent); }
-.term-row { display: flex; }
+.term-row { display: flex; align-items: flex-end; }
 .term-prompt { color: var(--accent2); white-space: pre; }
 .term-input {
   flex: 1;
@@ -466,7 +482,7 @@ html, body {
 
 /* ---------- Notifications (top right) ---------- */
 #notifications {
-  position: fixed; top: 14px; right: 14px; z-index: 1000;
+  position: fixed; top: 38px; right: 14px; z-index: 1000;
   width: 340px; display: flex; flex-direction: column; gap: 10px;
   pointer-events: none;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
@@ -993,3 +1009,55 @@ button.cd-row:hover { background: #f1f6ff; }
 .mh-code { background: #fff; border: 1px solid #d0d7de; border-radius: 6px; padding: 12px; white-space: pre-wrap; font: 13px/1.5 "Courier New", monospace; margin: 12px 0; }
 .mh-btn { background: #2da44e; color: #fff; border: none; border-radius: 6px; padding: 8px 14px; cursor: pointer; font: 13px system-ui, Arial, sans-serif; }
 .mh-msg { margin-top: 10px; color: #1a7f37; font-weight: 600; }
+
+/* ---------- Software Center ---------- */
+.store { flex: 1; overflow: auto; padding: 14px; font-size: 13px; display: flex; flex-direction: column; gap: 10px; }
+.store-head { font-size: 16px; color: var(--accent); }
+.store-card { display: flex; gap: 14px; align-items: flex-start; justify-content: space-between; border: 1px solid #1f2d38; background: #0b1218; padding: 12px; border-radius: 4px; flex-wrap: wrap; }
+.store-info { flex: 1; min-width: 240px; display: flex; flex-direction: column; gap: 4px; }
+.store-name { font-size: 15px; color: var(--fg); }
+.store-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; min-width: 130px; }
+.store-side .progress { width: 130px; }
+.store-ok { color: var(--accent); }
+
+/* ---------- Ghidra (mock of the Code Browser and Project Manager) ---------- */
+.gh { position: relative; flex: 1; display: flex; flex-direction: column; min-height: 0; background: #1d2026; color: #d6dbe0; font-size: 12px; }
+.gh-view { flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.gh-head { padding: 8px 10px; font-size: 14px; color: #e6ebf0; border-bottom: 1px solid #343a43; }
+.gh-toolbar { display: flex; gap: 6px; padding: 6px 8px; border-bottom: 1px solid #343a43; background: #252a32; flex-wrap: wrap; }
+.gh-toolbar .btn { font-size: 12px; padding: 4px 8px; }
+.gh-manager { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px; }
+.gh-panel { border: 1px solid #343a43; background: #16191e; padding: 6px; min-height: 80px; overflow: auto; }
+.gh-panel-title { color: #8fa3b5; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; padding: 2px 4px 6px; }
+.gh-log { margin: 0 8px 8px; min-height: 60px; }
+.gh-log-line { color: #9fd9b8; padding: 2px 4px; }
+.gh-cols { flex: 1; display: grid; grid-template-columns: 210px 1fr 340px; min-height: 0; }
+.gh-left { border-right: 1px solid #343a43; overflow: auto; padding: 4px; background: #16191e; }
+.gh-listing { overflow: auto; padding: 4px; border-right: 1px solid #343a43; background: #101317; font-family: var(--font); }
+.gh-decomp { overflow: auto; padding: 4px; background: #16191e; }
+.gh-tree { padding: 2px; }
+.gh-row { padding: 3px 6px; cursor: default; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gh-row:hover { background: #242a33; }
+.gh-row.sel { background: #2c4a6b; color: #fff; }
+.gh-leaf { padding-left: 14px; }
+.gh-filter { width: 100%; margin: 4px 0; }
+.gh-trow { white-space: pre; padding: 1px 6px; color: #cfd6dd; }
+.gh-trow.fn-start { color: #7fc3ff; }
+.gh-trow.sel { background: #2c4a6b; color: #fff; }
+.gh-thead { color: #8fa3b5; border-bottom: 1px solid #343a43; }
+.gh-code { margin: 0; white-space: pre; color: #d6dbe0; font-size: 12px; line-height: 1.45; }
+.gh-status { border-top: 1px solid #343a43; background: #252a32; padding: 4px 10px; color: #9fb0bf; min-height: 24px; }
+.gh-status.ok { color: #9fd9b8; }
+.gh-status.err { color: var(--warn); }
+.gh-modal-host { position: absolute; inset: 0; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; z-index: 5; }
+.gh-dialog { background: #252a32; border: 1px solid #4a5563; width: 460px; max-width: 92%; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.gh-dlg-title { color: #e6ebf0; font-size: 14px; }
+.gh-dlg-btns { display: flex; justify-content: flex-end; gap: 6px; }
+.gh-form { display: flex; flex-direction: column; gap: 6px; }
+.gh-radio, .gh-check { display: flex; align-items: center; gap: 6px; }
+.gh-input { background: #101317; color: #d6dbe0; border: 1px solid #4a5563; padding: 4px 6px; font: inherit; }
+.gh-filelist { border: 1px solid #343a43; max-height: 160px; overflow: auto; background: #16191e; }
+.gh-table { border: 1px solid #343a43; max-height: 260px; overflow: auto; background: #101317; }
+.gh-table .gh-trow { padding: 2px 6px; }
+.gh-modal-host .gh-dialog .gh-row { cursor: pointer; }
+.gh-modal-host .progress { background: #101317; }

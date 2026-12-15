@@ -72,7 +72,7 @@
 
   HH.loginPrompt = async function () {
     for (let attempt = 1; attempt <= 3; attempt++) {
-      const user = await HH.readLine('gada-lab login: ', false);
+      const user = await HH.readLine('kali login: ', false);
       const pass = await HH.readLine('Password: ', true);
       if (user.trim() === HH.LOGIN.username && pass === HH.LOGIN.password) {
         write(`Last login: ${new Date().toString().slice(0, 24)} on tty1`);
@@ -86,7 +86,7 @@
   };
 
   const KERNEL_LOG = [
-    'Loading kernel 6.18.0-gada ...',
+    'Loading kernel 6.18.0-kali ...',
     '[  OK  ] Started hardware abstraction layer',
     '[  OK  ] Mounted /home',
     '[  OK  ] Reached target lab network (10.0.0.0/24)',
@@ -94,7 +94,7 @@
     '[  OK  ] Started display manager'
   ];
 
-  // Boots gada.priyank Linux: kernel log, then the login prompt.
+  // Boots Kali Linux: kernel log, then the login prompt.
   HH.linuxBoot = async function () {
     skip = false;
     HH.screenText('');
@@ -103,14 +103,14 @@
       await sleep(260);
     }
     write('');
-    write(HH.OS.linux.short + ' lab-tty1');
+    write(HH.OS.linux.short + ' tty1');
     write('');
     return HH.loginPrompt();
   };
 
   HH.showBootScreen = function () {
     skip = false;
-    HH.screenText(HH.OS.linux.short + ' lab-tty1\n');
+    HH.screenText(HH.OS.linux.short + ' tty1\n');
   };
 
   HH.hideBootScreen = function () {

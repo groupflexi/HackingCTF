@@ -14,7 +14,7 @@
   HH.TARGET = '10.0.0.42';
 
   HH.OS = {
-    linux: { name: 'gada.priyank Linux', short: 'gada.priyank Linux 2026.12 LTS' },
+    linux: { name: 'Kali Linux', short: 'Kali Linux 2026.4' },
     windows: { name: 'NovaWin 11' },
     arch: { name: 'Arch Linux', short: 'Arch Linux 6.13 (installed)' }
   };
@@ -28,7 +28,7 @@
 
   HH.LEVELS = [
     { id: 1, name: 'BIOS hacking', os: 'bios' },
-    { id: 2, name: 'gada.priyank Linux lab', os: 'linux' },
+    { id: 2, name: 'Kali Linux lab', os: 'linux' },
     { id: 3, name: 'Cracking the NovaWin 11 password', os: 'windows' },
     { id: 4, name: 'Chodan browser security', os: 'linux' },
     { id: 5, name: 'Total virus scan', os: 'linux' },
@@ -37,7 +37,10 @@
     { id: 8, name: 'Mithub CVE searches', os: 'linux' },
     { id: 9, name: 'Install Arch Linux', os: 'arch' },
     { id: 10, name: 'Wi-Fi password cracking', os: 'linux' },
-    { id: 11, name: 'Phone, browser and accounts', os: 'linux' }
+    { id: 11, name: 'Phone, browser and accounts', os: 'linux' },
+    { id: 12, name: 'Linux command line basics', os: 'linux' },
+    { id: 13, name: 'Advanced static analysis', os: 'linux' },
+    { id: 14, name: 'Ghidra reverse engineering', os: 'linux' }
   ];
 
   // Each task awards fixed points (and the same number of coins) when solved.
@@ -396,6 +399,156 @@
       hint: 'Username admin_lab, the password from the Gomale inbox, and the code from Mango Authenticator.',
       solution: 'On tweet.lab sign in as admin_lab with the password from the Gomale inbox. Open Mango Phone, Authenticator, and enter the 6-digit Tweet code. The feed shows the flag.',
       flag: 'FLAG{totp_accepted}'
+    },
+
+    // Level 12 - Linux command line basics (help text: Level 1.1, 1.2, 1.3)
+    {
+      id: 'cli_readme', level: 12, os: 'linux', points: 5,
+      title: 'Open the terminal and find where you are',
+      desc: 'Section 1.1 and 1.2: the terminal is a text interface. Your first job is to find out which folder you are in, then read the file that is waiting there.',
+      hint: 'Run pwd to print the working directory. Then cat README_FIRST.txt in that folder.',
+      solution: 'Run pwd (it prints /home/gada.priyank), then cat ~/README_FIRST.txt. The flag is at the bottom of the file.',
+      flag: 'FLAG{cli_where_am_i}'
+    },
+    {
+      id: 'cli_hidden', level: 12, os: 'linux', points: 10,
+      title: 'Find the hidden file',
+      desc: 'Section 1.2: ls on its own hides files whose names start with a dot. Show them and read the one your supervisor left behind.',
+      hint: 'ls -a lists hidden files. Then cat the one that starts with a dot and ends in _notes.',
+      solution: 'Run ls -a in your home folder. The file .lab_notes is hidden. Run cat ~/.lab_notes to read the flag.',
+      flag: 'FLAG{cli_hidden_files}'
+    },
+    {
+      id: 'cli_cd', level: 12, os: 'linux', points: 15,
+      title: 'Move through folders with cd',
+      desc: 'Section 1.2: cd changes folder, cd .. goes back up one level. Walk into the archive folder and read its README.',
+      hint: 'cd Documents/archive, then pwd, then cat README.txt. cd .. returns you to Documents.',
+      solution: 'Run cd Documents/archive, pwd to confirm, then cat README.txt. The flag is in the file.',
+      flag: 'FLAG{cli_cd_navigated}'
+    },
+    {
+      id: 'cli_mission', level: 12, os: 'linux', points: 15,
+      title: 'Find and read the mission brief',
+      desc: 'Section 1.2: find searches the file system by name. Locate mission_brief.txt from your home folder and read it with cat.',
+      hint: 'find ~ -name mission_brief.txt prints the full path. cd to the folder it shows, then cat the file.',
+      solution: 'Run find ~ -name mission_brief.txt. Then cat /home/gada.priyank/logs/ops/mission_brief.txt. The flag is at the end of the brief.',
+      flag: 'FLAG{cli_mission_brief}'
+    },
+    {
+      id: 'cli_sysinfo', level: 12, os: 'linux', points: 20,
+      title: 'Collect the system report',
+      desc: 'Section 1.3: the supervisor wants a health check. Gather who you are, the kernel, the disk space and the distribution name, then read /etc/os-release.',
+      hint: 'Run whoami, uname -a, df -h, then cat /etc/os-release. The flag is the last line of os-release.',
+      solution: 'Run whoami, uname -a and df -h. Then run cat /etc/os-release. The file ends with the report flag.',
+      flag: 'FLAG{cli_sysinfo_collected}'
+    },
+    {
+      id: 'cli_day1', level: 12, os: 'linux', points: 20,
+      title: 'Day 1 mini challenge: find and read day1_report.txt',
+      desc: 'Section 1.3 final challenge: you only know the file name. Find it in your home folder, go to its folder and read it.',
+      hint: 'find ~ -name day1_report.txt, then cd to the folder that is printed and cat the file.',
+      solution: 'Run find ~ -name day1_report.txt, cd /home/gada.priyank/projects/day1, then cat day1_report.txt.',
+      flag: 'FLAG{cli_day1_report}'
+    },
+
+    // Level 13 - Advanced static analysis (help text: AdvStaticAna1, AdvStaticAna2)
+    {
+      id: 'static_file', level: 13, os: 'linux', points: 10,
+      title: 'Identify the sample with file',
+      desc: 'Static analysis studies a program without running it. Start by identifying what kind of file the sample is.',
+      hint: 'file ~/samples/crackme.exe. Read the file type it reports, then look for the lab marker in the output.',
+      solution: 'Run file ~/samples/crackme.exe. The output is a 32-bit Windows PE executable. The flag is in the sample info line.',
+      flag: 'FLAG{static_file_identified}'
+    },
+    {
+      id: 'static_strings', level: 13, os: 'linux', points: 10,
+      title: 'Pull readable strings from the sample',
+      desc: 'Strings inside a binary often reveal prompts, messages and API names. Extract them without executing the file.',
+      hint: 'strings ~/samples/crackme.exe. Look for a line that starts with a lab tag.',
+      solution: 'Run strings ~/samples/crackme.exe and read the list. The line lab_flag: FLAG{static_strings_revealed} is in the output.',
+      flag: 'FLAG{static_strings_revealed}'
+    },
+    {
+      id: 'static_header', level: 13, os: 'linux', points: 15,
+      title: 'Read the PE header with a hex dump',
+      desc: 'Every PE file starts with an MZ header. The e_lfanew field at offset 0x3c points to the PE header. Dump the bytes and follow the pointer.',
+      hint: 'xxd -l 64 shows the first 64 bytes. Offset 0x3c holds the PE header address. Then xxd -s 0x80 -l 16.',
+      solution: 'Run xxd -l 64 ~/samples/crackme.exe. Offset 0x3c holds 0x80. Run xxd -s 0x80 -l 16 and read the marker in the ASCII column.',
+      flag: 'FLAG{static_pe_header}'
+    },
+    {
+      id: 'static_calls', level: 13, os: 'linux', points: 15,
+      title: 'Map the entry point calls with objdump',
+      desc: 'The entry point is where execution starts. Disassemble the sample and see which functions it calls first.',
+      hint: 'objdump -d ~/samples/crackme.exe, then find the _start function. Read its call instructions and the comment after them.',
+      solution: 'Run objdump -d ~/samples/crackme.exe. In _start you see call instructions to check_license and puts. The comment after them holds the flag.',
+      flag: 'FLAG{static_calls_mapped}'
+    },
+    {
+      id: 'static_control', level: 13, os: 'linux', points: 20,
+      title: 'Follow the control flow in check_license',
+      desc: 'check_license compares a value with 0x1337 and jumps depending on the result. Work out which branch grants access.',
+      hint: 'In check_license, find cmp eax,0x1337 and the jne after it. The comment directly after the jne has the flag.',
+      solution: 'Run objdump -d ~/samples/crackme.exe and find check_license. After cmp eax,0x1337 and jne, the lab marker line gives FLAG{static_control_flow}.',
+      flag: 'FLAG{static_control_flow}'
+    },
+
+    // Level 14 - Ghidra (help text: AdvStaticAna3). Needs Ghidra from the Software Center.
+    {
+      id: 'ghidra_install', level: 14, os: 'linux', points: 10,
+      title: 'Install Ghidra from the Software Center',
+      desc: 'Ghidra is a free reverse engineering tool. Install it from the Software Center app store.',
+      hint: 'Open Software Center from the start menu, find the Ghidra card and press Install.',
+      solution: 'Open Software Center, press Install on the Ghidra card and wait for the progress bar. The install report shows the flag.',
+      flag: 'FLAG{ghidra_installed}'
+    },
+    {
+      id: 'ghidra_project', level: 14, os: 'linux', points: 10,
+      title: 'Create a Non-Shared project',
+      desc: 'Ghidra works inside projects. Create a Non-Shared project, which keeps your analysis private to you.',
+      hint: 'In the Project Manager press New Project, choose Non-Shared Project, name it and press OK.',
+      solution: 'Open Ghidra, click New Project, select Non-Shared Project, name it lab1 and press OK. The project confirmation shows the flag.',
+      flag: 'FLAG{ghidra_project_created}'
+    },
+    {
+      id: 'ghidra_import', level: 14, os: 'linux', points: 10,
+      title: 'Import HelloWorld.exe from the Desktop',
+      desc: 'Import the program you want to analyse into the project. The sample is on the Desktop.',
+      hint: 'In the project use File > Import File and pick HelloWorld.exe from the Desktop folder.',
+      solution: 'In the open project choose File > Import File, select ~/Desktop/HelloWorld.exe and click Import. The import summary shows the flag.',
+      flag: 'FLAG{ghidra_imported}'
+    },
+    {
+      id: 'ghidra_analysis', level: 14, os: 'linux', points: 15,
+      title: 'Analyse the program and wait for 100%',
+      desc: 'Ghidra must analyse the binary before code and strings are useful. Accept the analysis and wait until the progress bar finishes.',
+      hint: 'Double-click HelloWorld.exe, answer Yes to analyse, keep the default options and press Analyze.',
+      solution: 'Double-click HelloWorld.exe, click Yes, keep the analysis options and press Analyze. When the bar reaches 100% the flag appears in the status bar.',
+      flag: 'FLAG{ghidra_analysis_done}'
+    },
+    {
+      id: 'ghidra_strings', level: 14, os: 'linux', points: 15,
+      title: 'Search the program for strings',
+      desc: 'Strings reveal a lot about what a program does. Use the strings search and look for a hidden entry.',
+      hint: 'In the Code Browser open Search > For Strings and click Search. Read every row in the table.',
+      solution: 'Open Search > For Strings and click Search. The row at 0x00402080 holds FLAG{ghidra_hidden_string}.',
+      flag: 'FLAG{ghidra_hidden_string}'
+    },
+    {
+      id: 'ghidra_text', level: 14, os: 'linux', points: 20,
+      title: 'Find the MessageBoxA call in .text',
+      desc: 'Open the .text section in the Program Trees and scroll the disassembly until you reach the call that shows the Hello World box.',
+      hint: 'Double-click .text in Program Trees. Scroll to the function that pushes "Hello World" and calls MessageBoxA.',
+      solution: 'Double-click .text, scroll to _main at 0x00401080. The CALL dword ptr [MessageBoxA] line carries the comment with the flag.',
+      flag: 'FLAG{ghidra_messagebox_call}'
+    },
+    {
+      id: 'ghidra_main', level: 14, os: 'linux', points: 25,
+      title: 'Find main() with the Symbol Tree filter',
+      desc: 'Ghidra lands on the entry point, not main(). Filter the Functions in the Symbol Tree, open _main and read its decompiled C.',
+      hint: 'In Symbol Tree type main in the filter box, double-click _main and read the Decompile pane.',
+      solution: 'Type main in the Symbol Tree filter, double-click _main. The Decompile pane shows a comment with FLAG{ghidra_main_found}.',
+      flag: 'FLAG{ghidra_main_found}'
     }
   ];
 
@@ -434,7 +587,14 @@
     submit: { what: 'Submits a flag you found. Correct flags give points.', usage: 'submit FLAG{...}' },
     hint: { what: 'Shows the hint for the next task.', usage: 'hint [task number]' },
     man: { what: 'Reads a manual page. man -k <word> searches the manual index for pages that mention a word.', usage: 'man <command>  |  man -k <word>' },
-    browser: { what: 'Opens GChromo at a website address.', usage: 'browser <address>   e.g. browser chodan.website' }
+    browser: { what: 'Opens GChromo at a website address.', usage: 'browser <address>   e.g. browser chodan.website' },
+    find: { what: 'Searches a folder tree for files whose name matches. Prints the full path of each match.', usage: 'find <folder> -name <pattern>   e.g. find ~ -name "*.txt"' },
+    df: { what: 'Shows disk space for each mounted file system. -h prints sizes in human-readable units.', usage: 'df -h' },
+    file: { what: 'Identifies the type of a file from its contents.', usage: 'file <path>' },
+    strings: { what: 'Prints the printable text found inside a binary, without running it.', usage: 'strings <file>' },
+    xxd: { what: 'Makes a hex dump of a file. -l sets how many bytes to show, -s sets the start offset.', usage: 'xxd [-s offset] [-l length] <file>' },
+    objdump: { what: 'Disassembles a binary into assembly instructions. -d disassembles code sections.', usage: 'objdump -d <file>' },
+    ghidra: { what: 'Starts Ghidra, the reverse engineering tool. Install it from Software Center first.', usage: 'ghidra' }
   };
 
   HH.TOTAL_POINTS = HH.TASKS.reduce((sum, t) => sum + t.points, 0);
@@ -475,7 +635,11 @@
       wifiMonitor: false,
       wifiDeauthed: false,
       wifiHandshake: false,
-      wifiPmkid: false
+      wifiPmkid: false,
+      // Software Center installs (Ghidra and extra apps)
+      apps: { ghidra: false, hexwise: false, packetpeek: false },
+      // Ghidra progress (project, import, analysis)
+      ghidra: { project: false, projectName: null, imported: false, analyzed: false }
     };
   }
 

@@ -5,10 +5,17 @@
 
   const HELP = `Core commands:
   help [command]       show this list, or help for one command
-  ls [-a] [path]       list directory contents
+  ls [-a] [-l] [path]  list directory contents
   cd [path]            change directory
   pwd                  print working directory
   cat <file>           print a file
+  find <dir> -name <p> search for files by name
+  df -h                show disk space
+  file <path>          identify a file type
+  strings <file>       print readable text in a binary
+  xxd [-s o] [-l n] f  hex dump a file
+  objdump -d <file>    disassemble a binary
+  ghidra               start Ghidra (install it in Software Center)
   base64 [-d] <file>   encode or decode a file
   mount [dev] [dir]    list disks, or attach one to a folder
   cp <src> <dst>       copy a file
@@ -94,7 +101,7 @@ Game commands:
   function lsblkText() {
     const rows = [
       ['NAME', 'SIZE', 'TYPE', 'LABEL'],
-      ['sda', '256G', 'disk', 'gada-lab (system)'],
+      ['sda', '256G', 'disk', 'kali (system)'],
       ['└─sda2', '128G', 'part', 'NOVAWIN (ntfs)'],
       ['sdb', '8G', 'usb', 'RECOVERY-STICK'],
       ['sdc', '16G', 'usb', HH.state.archUsbWritten ? 'ARCH-LIVE' : 'BLANK-STICK'],
@@ -124,9 +131,12 @@ Game commands:
 
     id(t) { t.print('uid=1000(gada.priyank) gid=1000(gada.priyank) groups=1000(gada.priyank),27(sudo)'); },
 
-    hostname(t) { t.print('gada-lab'); },
+    hostname(t) { t.print('kali'); },
 
-    uname(t) { t.print('gada.priyank Linux 2026.12 LTS gada-lab 6.18.0-lab x86_64'); },
+    uname(t, args) {
+      const all = args.some(a => a === '-a' || a === '--all');
+      t.print(all ? 'Linux kali 6.18.0-kali #1 SMP PREEMPT_DYNAMIC 2026-12-01 x86_64 GNU/Linux' : 'Linux');
+    },
 
     date(t) { t.print(new Date().toString()); },
 
@@ -144,9 +154,13 @@ Game commands:
 
     ls(t, args) {
       let all = false;
+      let long = false;
       let target = t.cwd;
       for (const a of args) {
-        if (a.startsWith('-')) { if (a.includes('a')) all = true; }
+        if (a.startsWith('-')) {
+          if (a.includes('a')) all = true;
+          if (a.includes('l')) long = true;
+        }
         else target = a;
       }
       const abs = HH.resolvePath(t.cwd, target);
@@ -154,13 +168,27 @@ Game commands:
       if (!node) return t.print(`ls: cannot access '${target}': No such file or directory`, 'err');
       if (node.type === 'file') return t.print(target);
 
+      const names = Object.keys(node.children).sort().filter(name => all || !name.startsWith('.'));
+      if (long) {
+        const rows = [];
+        if (all) {
+          rows.push(`drwxr-xr-x 2 gada.priyank gada.priyank 4096 Dec 14 08:44 .`);
+          rows.push(`drwxr-xr-x 3 root        root        4096 Dec 10 09:02 ..`);
+        }
+        names.forEach(name => {
+          const child = node.children[name];
+          const isDir = child.type === 'dir';
+          const size = isDir ? 4096 : (child.content || '').length;
+          const perm = isDir ? 'drwxr-xr-x' : '-rw-r--r--';
+          const links = isDir ? 2 : 1;
+          rows.push(`${perm} ${links} gada.priyank gada.priyank ${String(size).padStart(5)} Dec 14 08:44 ${name}${isDir ? '/' : ''}`);
+        });
+        if (rows.length) t.print(`total ${rows.length}\n` + rows.join('\n'));
+        return;
+      }
       const list = [];
       if (all) list.push('.', '..');
-      Object.keys(node.children).sort().forEach(name => {
-        if (!all && name.startsWith('.')) return;
-        const child = node.children[name];
-        list.push(child.type === 'dir' ? name + '/' : name);
-      });
+      names.forEach(name => list.push(node.children[name].type === 'dir' ? name + '/' : name));
       if (list.length) t.print(list.join('  '));
     },
 
@@ -618,7 +646,7 @@ Game commands:
       this.input.addEventListener('keydown', e => this.onKey(e));
 
       const banner = opts.banner || [
-        `${HH.OS.linux.short} (lab-tty1)`,
+        `${HH.OS.linux.short} (tty1)`,
         'Welcome gada.priyank. Type "help" for commands, "tasks" for objectives.'
       ];
       banner.forEach(l => this.print(l));
@@ -628,7 +656,7 @@ Game commands:
 
     promptText() {
       if (this.customPrompt) return this.customPrompt();
-      return `gada.priyank@gada-lab:${HH.displayPath(this.cwd)}$`;
+      return `┌──(gada.priyank㉿kali)-[${HH.displayPath(this.cwd)}]\n└─$`;
     }
 
     renderPrompt() {
